@@ -91,3 +91,11 @@ or a complete cross-browser validation.
 - [ ] Document graph-methodology links to OKCompressor and human-first licensing rationale.
 - [ ] Publish OSI Rant separately and link it after publication.
 - [ ] Keep private research separate; publish only reviewed research artifacts.
+
+## Free Flight — Player refinement
+
+- [ ] Playback speed selector visible in player mode.
+- [ ] Preserve timeline, speed and execution mode.
+- [ ] Complete flight path CRUD and revalidation.
+- [ ] Improve machine recognition feedback.
+- [ ] Firefox and mobile regression testing.
