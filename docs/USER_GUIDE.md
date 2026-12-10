@@ -1,60 +1,117 @@
 # AcroGraph — Quick user guide
 
-This guide covers the existing v0.11.3 Orb Atlas / Studio workflow; it does not
-describe future features as implemented.
+This guide covers the v0.11.5 UX candidate. The project is experimental.
+[Roadmap](ROADMAP.md) · [Contributing](../CONTRIBUTING.md)
 
-## Poses
+## 1. Explore
 
-Browse the pose registry and inspect the source names, IDs, variants and
-references. Do not equate similarly named poses across notation dialects
-without checking their definitions. The bundle does not include pose images.
-Local image linking is documented in `ops/README.md`; only distribute images
-with permission and attribution.
+### Poses
 
-## Machines and transition player
+Start with the [22 THAG basic poses](https://theacroguru.com/poses/).
+The registry also contains native and paper-derived entries; not every record
+is a root or a validated pose. Inspect names, source links, codes, families,
+variants and references before treating similarly named poses as equivalent.
+Pose images are not bundled. Local image linking is documented in
+`ops/README.md`; only distribute images with permission and attribution.
+Interactive articulation editing in the pose registry is on the roadmap.
 
-Choose a machine, inspect the native authored formula, and step through its
-directed route. The route graph depicts ordered occurrences and explicit
-closure. Enable transition notation and metadata for additional context.
-The outward curve change in this candidate is purely visual.
+### Machines
 
-Open Flyer Studio to inspect the movement. Watch / Shell / Split offer
-different views; Skeleton, Volumetric SVG, Rigid 3D and Continuous mesh are
-rendering modes. Compare authored ordered and derived compound execution when
-available. An orientation preview is not a verified contact or load trajectory.
+Use Machine list to show or hide the library. Filter by name, category,
+origin and notation assertion author. Expand Details for additional data.
+A machine is an ordered route of pose occurrences and T operators. A cycle
+explicitly returns to its starting pose.
 
-## Sequences and search
+Edit a local draft through the clickable pose/T chips or type/paste native
+notation. Add poses using the picker. Click a chip to edit or remove that
+occurrence; inspect a pose or undo the last change. Save with the existing
+machine controls. Use the same approach in Library → Sequences for linear
+routes. Original formulas and source dialects should remain identifiable.
+A missing or `[?]` operator is not an explicit `[0]`.
 
-Use the Sequences workspace for independent routes and Search for sequence
-matching. Query Lab retains exact registered-edge search. Preserve the source
-dialect and frame when interpreting a formula.
+### Related movements and Transitions
 
-## Explore → Graph atlas
+Related movements groups records by exact pose, family or other shared
+features. Transitions opens the same live index focused on T operators.
+Select complete ordered T, individual T component, directed pose pair,
+exact directed pair plus T, or missing/unresolved T.
+Filter by notation assertion author and rotation frame, or search a fraction
+such as `X/4`. Select a group to see the machines and specific occurrences.
 
-Choose Orbs (periodic table) or Relationship graph; both use the same search,
-group, origin and variant filters. Select an available machine tile to inspect
-the machine or open Studio. Orb execution switches between authored and derived
-representations. Export SVG or JSON for available routes. These are geometry
-snapshots, not videos or proof of physical movement.
+Ordered rotations, compound/vector rotations and different frames are not
+interchangeable. The index retrieves recorded expressions, not safe
+physical transitions. It does not invent T for missing operators.
 
-## Free Fly
+### Graph atlas
 
-Select a root/family or exact start pose with explicit dialect and frame.
+Choose Orbs (periodic table) or Relationship graph. Select a machine tile to
+inspect the machine or open Studio. The Orb execution selector distinguishes
+ordered and derived compound representations where available. Export SVG
+or JSON. Share links identify unchanged public machine records and execution
+mode; local edits must be exported separately. Orbs are geometric summaries,
+not videos or safety validation.
+
+### Query lab
+
+Search for ordered poses and transition patterns using the existing query
+controls. Results run locally.
+
+## 2. Flyer Studio — player
+
+Open Studio from a machine or sequence. Use Previous, Play/Stop, Next,
+Loop and Advanced. A selected route may autoplay when loaded from the
+workbench. Advanced and the research inspector expose the existing frame,
+camera, comparison, rendering and diagnostic controls.
+Watch / Shell / Split and Skeleton / Volumetric SVG / Rigid 3D / Continuous
+mesh are different views of the model. Compare ordered and compound
+execution only where the representation supports it. The old v0.3 preview
+is no longer part of the normal machine view.
+
+## 3. Free Fly — explore movement
+
+Free Fly has its own top-level entry and shares the Studio renderer.
+Choose a root/family or exact start pose; set dialect/frame deliberately.
+Select a destination family, choose an outgoing edge and inspect the path.
 Modes: Exact registered; Roots + inherited variants; All orientation targets.
-Use keys 1–4, paging, undo, save/recall and JSON export as available. Amber
-diamonds/dashed lines denote hypotheses. A generated orientation target may
-lack a physically feasible support transfer. Unresolved anchors are not invented.
+Use keys 1–4, paging, undo, reset, save/recall, copy path and JSON export
+as available. Amber diamonds/dashes denote hypotheses.
+The route match display uses the existing graph data; a resemblance or
+orientation match is not proof of a physically feasible machine.
+Full occurrence-level path editing, simplified game controls and
+pose-to-motion inference for arbitrary `[?]` operators are planned.
 
-## Database updates
+## 4. Save, export, share and restore
 
-Review edits in the app; use its JSON import/export mechanism to exchange
-database snapshots. External CSV changes are not automatically watched.
-Keep authored, corrected and inferred data distinguishable. Use the contribution
-templates for submissions rather than requiring users to understand every
-rotation operator.
+Local edits and saved sequences are browser-local, not automatically
+published to GitHub. Export regularly.
+
+1. Open Library → Data & export.
+2. Select Export JSON to save the complete current database. Copy JSON is
+   useful for small excerpts; CSV exports are available for individual views.
+3. Before sending a full export, inspect it for personal information, private
+   research and third-party material. For a submission, identify the changed
+   records, attach a reviewed export or share a small relevant excerpt.
+4. To import, first export your own backup. Choose a JSON file or paste a
+   database dump. Review the counts and conflicts shown before importing.
+5. Merge incoming preserves conflicting locally edited records by default.
+   Only select Override conflicting local records if you intend to overwrite
+   them. Replace database discards the current local database after confirmation.
+6. Importing changes this browser's working data, not the repository.
+   Reload and review affected poses, routes and graphs before sharing.
+
+## 5. Contribute
+
+In Resources use GitHub Issues, Pull requests, Open email, Copy addresses
+or Copy submission. The last two also work without a configured mail app.
+Include the `[AcroGraph]` subject, a machine/pose name or ID, what changed,
+source/dialect/frame (if known), references and your attribution.
+
+If submitting an exported JSON, see the [contribution workflow](../CONTRIBUTING.md).
+Do not replace the repository database blindly: the workbench, standalone
+JSON and Studio contain synchronized representations that must be reviewed.
 
 ## Limits
 
-No physical-safety certification, automatic contact/translation planner or
-complete mobile/browser regression. Do not execute a movement based solely on
-an interpolated render. Review with experienced practitioners.
+No physical-safety certification, validated automatic contact/translation
+planner or complete mobile/browser regression. Do not execute a movement
+based solely on a generated render. Review with experienced practitioners.

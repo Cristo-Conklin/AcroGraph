@@ -30,3 +30,24 @@ Email addresses are assembled in browser JS to discourage trivial scraping;
 they are still public and can be recovered. Avoid publishing private messages,
 personal data or unauthorized media. Licensing/attribution for submitted
 content must be clear before incorporation.
+
+## Submitting local edits or an exported JSON
+
+1. Export a backup from Library → Data & export before editing.
+2. Edit a local draft and export the updated JSON. Identify changed record IDs,
+   original formula, proposed formula, attribution and verification status.
+3. Attach a reviewed JSON file or a minimal excerpt to an issue or email;
+   include the `[AcroGraph]` subject. Do not send private research or unrelated
+   data. Include a short explanation of how to reproduce the change.
+4. For a pull request, work on a separate branch (or a fork when available).
+   Keep changes focused, preserve original assertions, and describe which
+   records changed. Do not replace the complete public database with an
+   unreviewed browser export. Maintainers reconcile the standalone database,
+   embedded application data and Studio representations before merging.
+5. For imports, back up your local work first. Merge retains conflicting local
+   edits by default; only enable override or Replace when intentionally
+   replacing them. Neither operation automatically changes GitHub.
+
+See the [user guide](docs/USER_GUIDE.md) and
+[proposed contribution and licensing terms](docs/LICENSING.md).
+The licensing proposal is not yet a binding grant or an assignment.

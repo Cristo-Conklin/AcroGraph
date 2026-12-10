@@ -2,7 +2,7 @@
 
 **The graph-based exploration of AcroYoga.**
 
-The AcroGuru / AcroBible · Experimental public candidate v0.11.4
+The AcroGuru / AcroBible · Experimental UX candidate v0.11.5
 (based on Orb Atlas v0.11.3 and Flyer Studio v0.16.3).
 
 > Poses are the alphabet. Flows are the bridge. Machines are the grammar.
@@ -16,10 +16,10 @@ research tool, not a physical movement planner or safety certification.
 Open `index.html` in a browser, or serve this directory:
 
 ```sh
-python3 -m http.server 8765
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Visit http://localhost:8765/. The application has a standalone Studio and an
+Visit http://127.0.0.1:8765/. The application has a standalone Studio and an
 embedded fallback for offline use. The prospective public demo is
 https://cristo-conklin.github.io/AcroGraph/ (only once Pages is configured).
 
@@ -27,6 +27,8 @@ https://cristo-conklin.github.io/AcroGraph/ (only once Pages is configured).
 - [Roadmap](docs/ROADMAP.md)
 - [Contributions](CONTRIBUTING.md)
 - [Release notes](docs/RELEASE_NOTES.md)
+- [Proposed licensing and contribution terms](docs/LICENSING.md)
+- [Validation and known limits](docs/VALIDATION.md)
 - [Previous Orb Atlas notes](docs/history/v0.11.3.md)
 
 ## Contributions

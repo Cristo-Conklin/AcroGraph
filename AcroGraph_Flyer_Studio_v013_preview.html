@@ -209,6 +209,22 @@ body.research-playing #nativePhaseControl{display:none!important}
  #phaseColumn{grid-column:1/-1}
  #pickerHint{display:none}
 }
+</style><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
+/* Compact transport keeps original controls available in Advanced. */
+#simpleTransport{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+#simpleTransport button{min-height:40px}
+#simpleTransport button[aria-pressed=true]{background:#25483f;border-color:var(--mint);color:var(--mint)}
+#freeFlyToggle{display:none!important}
+body:not(.advanced-player):not(.freefly-mode) #playerModes,
+body:not(.advanced-player):not(.freefly-mode) #nativePlayGroup,
+body:not(.advanced-player):not(.freefly-mode) #speedTransport,
+body:not(.advanced-player):not(.freefly-mode) #inspectorBar,
+body:not(.advanced-player):not(.freefly-mode) #viewportToolbar,
+body:not(.advanced-player):not(.freefly-mode) #stageGuides{display:none!important}
+body:not(.advanced-player):not(.freefly-mode) #compactPicker{margin:8px 0}
+body.freefly-mode #simpleTransport,body.freefly-mode #playerModes{display:none!important}
+body.freefly-mode #compactPicker{display:none!important}
+body.freefly-mode #ffFormula{overflow-wrap:anywhere;white-space:normal}
 </style></head>
 <body><header><div><div class="eyebrow">AcroGraph · independent research branch</div><h1>Flyer Studio v0.16.3</h1><div class="muted">One rig · Rotation Lab · rendering prototype v0.16.3 · Author overlays · Mr Snowman Acro · Android · local front/back projection</div></div><small>OFFLINE · NO EXTERNAL DEPENDENCIES</small></header>
 <main><section class="panel"><div id="viewportToolbar"><div class="toolbar" id="modes"><button data-mode="skeleton">Skeleton</button><button data-mode="volume" class="active">Volumetric SVG</button><button data-mode="mesh">Rigid 3D</button><button data-mode="surface">Continuous mesh</button></div>
@@ -233,11 +249,11 @@ body.research-playing #nativePhaseControl{display:none!important}
 
 
 <div class="transport-column" id="playColumn"><div class="toolbar" id="researchPlayGroup"><button id="blPlay">▶ Play / resume experiment</button></div><div class="transport-inline"><label class="loop-option"><input checked="" id="allLoop" type="checkbox"/> Loop</label><select aria-label="Loop policy" id="loopPolicy" title="Exploratory: closed orientation, anchor conflicts warned. Strict: all anchors match. Replay: explicitly resets open previews."><option value="explore">Exploratory</option><option value="strict">Strict</option><option value="replay">Replay/reset</option></select></div></div><div class="transport-column" id="speedColumn"><label class="control" for="playbackSpeed"><span>Playback speed <output for="playbackSpeed" id="playbackSpeedOut">0.50×</output></span><input id="playbackSpeed" max="2" min="0.05" step="0.01" type="range" value="0.50"/></label><div class="transport-inline"><button id="halfSpeed" title="Half speed" type="button">0.5×</button><button id="normalSpeed" title="Original speed" type="button">1×</button></div></div><div class="transport-column" id="phaseColumn"><label class="control" id="nativePhaseControl"><span>Rotation phase <output id="testPhaseOut">0%</output></span><input id="testPhase" max="100" min="0" step="0.1" type="range" value="0"/></label><label class="control" id="researchPhaseControl"><span>Experiment phase <output id="blPct">0%</output></span><input id="blPhase" max="1000" min="0" type="range" value="0"/></label><div class="transport-inline"><button aria-label="Previous phase by 0.1 percent" id="phaseBack" title="Move back 0.1% of the current edge or fixture" type="button">−0.1%</button><button aria-label="Next phase by 0.1 percent" id="phaseForward" title="Move forward 0.1% of the current edge or fixture" type="button">+0.1%</button><button class="research-only" id="blStart">Start · 0%</button><button class="research-only" id="blMid">Midpoint · 50%</button><button class="research-only" id="blEnd">End · 100%</button></div></div></div><div class="toolbar" id="blAuthorWaypoints"></div><small aria-live="polite" class="note" id="loopStatus" style="min-height:1em">Loop · exploratory</small></div>
-<div id="inspectorBar"><button id="inspectorToggle" type="button" aria-expanded="false" aria-controls="studioInspector">[+] Info / research</button><button id="inspectorDock" type="button" hidden aria-pressed="false">Dock right</button><small>Formula · graph · camera · diagnostics · appearance</small></div>
+<div class="simple-transport" id="simpleTransport" aria-label="Player"><button id="simplePrev" type="button" aria-label="Previous edge">◀</button><button id="simplePlay" type="button">▶ Play</button><button id="simpleNext" type="button" aria-label="Next edge">▶</button><button id="simpleLoop" type="button" aria-pressed="true">Loop</button><button id="simpleAdvanced" type="button" aria-expanded="false">[+] Advanced</button></div><div id="inspectorBar"><button id="inspectorToggle" type="button" aria-expanded="false" aria-controls="studioInspector">[+] Info / research</button><button id="inspectorDock" type="button" hidden aria-pressed="false">Dock right</button><small>Formula · graph · camera · diagnostics · appearance</small></div>
 </section><div id="infoDivider" role="separator" tabindex="0" aria-label="Resize research inspector" hidden></div>
 <aside class="panel controls" id="studioInspector" aria-label="Research and pose settings" hidden><h2>Research / pose settings</h2>
 <section id="freeFlyPanel" hidden class="divider">
-<h2>Free Fly <small class="note">· root &amp; variant explorer</small></h2>
+<h2>Free Fly <small class="note">· play the graph</small></h2>
 <p class="note">Exact DB edges and generated orientation hypotheses. Family discovery spans all indexed machines; no physical feasibility asserted.</p>
 <div class="toolbar"><label>Root / family <select id="ffRoot"></select></label><label>Discovery <select id="ffMode"><option value="family">Roots + inherited variants</option><option value="exact">Exact registered</option><option value="all">All orientation targets</option></select></label></div>
 <p id="ffFamilyNote" class="note"></p>
@@ -255,7 +271,7 @@ body.research-playing #nativePhaseControl{display:none!important}
 <p class="note">Fields: from, to, via, max, machine, author. Omit from to use current pose. Exact pose tags; optional quotes. max:1–5. Results do not change the draft until loaded.</p>
 <p id="ffQueryStatus" class="note" aria-live="polite"></p><div id="ffQueryResults"></div></details>
 <p class="note">Keys 1–4 select a visible outgoing edge; ←/→ page; Backspace undo; Space play/pause selected rotation. Keys ignored in inputs. Choose from the graph or buttons.</p>
-<p id="ffFormula" class="readout"></p><p id="ffMatch" class="note"></p>
+<p id="ffFormula" class="readout"></p><button id="ffCopyPath" type="button">Copy path</button><button id="ffDeleteDraft" type="button">Delete saved draft</button><p id="ffMatch" class="note"></p>
 <label class="control">Route name<input id="ffName" placeholder="Name this sequence"></label>
 <div class="toolbar"><button id="ffSave">Save draft</button><button id="ffExport">Export JSON</button></div>
 <label class="control">Recall saved draft<select id="ffSaved"></select></label><div class="toolbar"><button id="ffRecall">Recall</button><button id="ffLeave">Return to machine</button></div>
@@ -2154,7 +2170,7 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
  }
  function leave(restore=true){
   if(!active)return;
-  active=false;stopRoute();for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=false;$('freeFlyPanel').hidden=true;$('freeFlyToggle').setAttribute('aria-pressed','false');$('freeFlyToggle').classList.remove('active');
+  active=false;document.body.classList.remove('freefly-mode');stopRoute();for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=false;$('freeFlyPanel').hidden=true;$('freeFlyToggle').setAttribute('aria-pressed','false');$('freeFlyToggle').classList.remove('active');
   if(restore&&previous){
    if(!$('researchTransport').hidden)$('blExit').click();
    $('studioDialect').value=previous.dialect;$('rotationConvention').value=previous.frame;$('blFrame').value=previous.frame;$('nativeInput').value=previous.raw;refreshEdges(previous.raw);
@@ -2170,7 +2186,7 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
   const anchorNow=S.pose;
   previous={raw:$('nativeInput').value,dialect:$('studioDialect').value,frame:routeConvention(),edge:+$('testEdge').value,provenance:$('testCandidate').textContent};
   if(!$('researchTransport').hidden)$('blExit').click();
-  active=true;for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=true;setStudioInspector(true,'right');$('freeFlyPanel').hidden=false;$('freeFlyToggle').classList.add('active');$('freeFlyToggle').setAttribute('aria-pressed','true');
+  active=true;document.body.classList.add('freefly-mode');for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=true;setStudioInspector(true,'right');$('freeFlyPanel').hidden=false;$('freeFlyToggle').classList.add('active');$('freeFlyToggle').setAttribute('aria-pressed','true');
   const id=edge?nodeKey(studioDialect,atEnd?edge.to:edge.from,atEnd?edge.toAnchor:edge.fromAnchor,routeConvention()):null;
   const manualCandidates=manual?startOptions.filter(n=>n.anchor===anchorNow):[];
   const chosen=manualCandidates.length===1?manualCandidates[0]:nodes.get(id)?.anchor?nodes.get(id):null;
@@ -2203,6 +2219,8 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
    preview();update();$('ffStatus').textContent='Draft recalled; registry unchanged.';
   }catch(e){$('ffStatus').textContent=e.message}
  };
+ $('ffCopyPath').onclick=async()=>{try{await navigator.clipboard.writeText(formula());$('ffStatus').textContent='Path copied.'}catch(e){$('ffStatus').textContent='Select and copy the path above.'}};
+ $('ffDeleteDraft').onclick=()=>{const name=$('ffSaved').value;if(name&&Object.hasOwn(saved,name)&&confirm('Delete saved draft '+name+'?')){delete saved[name];refreshSaved();$('ffStatus').textContent=persist()}};
  $('ffExport').onclick=()=>{
   const data={schema:'acrograph.freefly.draft.v1',...state(),name:$('ffName').value.trim()||'Untitled',formula:formula(),frame:routeConvention(),status:'research_only',edges:steps.map(id=>edgeById(id)),matches:recognize(),generated:steps.some(id=>edgeById(id)?.generated),physicalFeasibility:'unverified'};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='acrograph_free_fly.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -2363,5 +2381,18 @@ if(location.hash==='#free-fly')window.acroFreeFly.open();
  obs.observe(document.body,{attributes:true,attributeFilter:['class']});
  document.addEventListener('change',refresh);document.addEventListener('click',()=>queueMicrotask(refresh));
  refresh();
+})();
+</script><script>
+(function(){
+ const g=id=>document.getElementById(id);
+ function sync(){g('simplePlay').textContent=allRunning?'■ Stop':'▶ Play';g('simplePlay').disabled=g('testPlayAll').disabled;g('simpleLoop').setAttribute('aria-pressed',String(g('allLoop').checked));g('simpleLoop').textContent=g('allLoop').checked?'Loop on':'Loop off';}
+ function edge(delta){stopRoute();const select=g('testEdge'),next=Math.max(0,Math.min(select.options.length-1,select.selectedIndex+delta));if(select.options.length){select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}}
+ g('simplePrev').onclick=()=>edge(-1);g('simpleNext').onclick=()=>edge(1);
+ g('simplePlay').onclick=()=>{g('testPlayAll').click();sync()};
+ g('simpleLoop').onclick=()=>{g('allLoop').checked=!g('allLoop').checked;g('allLoop').dispatchEvent(new Event('change',{bubbles:true}));sync()};
+ g('simpleAdvanced').onclick=()=>{const on=document.body.classList.toggle('advanced-player');g('simpleAdvanced').textContent=on?'[−] Advanced':'[+] Advanced';g('simpleAdvanced').setAttribute('aria-expanded',String(on))};
+ new MutationObserver(sync).observe(g('testPlayAll'),{childList:true,attributes:true,subtree:true});sync();
+ // Avoid auto playback in hidden Orb workers, Free Fly, and background standalone loads.
+ if(window.name!=='acroOrbWorker'&&location.hash!=='#free-fly'&&window.parent===window&& !g('testPlayAll').disabled){/* manual standalone start */}
 })();
 </script></body></html>
