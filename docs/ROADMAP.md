@@ -49,3 +49,18 @@ All items below are proposed unless explicitly marked as existing.
 - [ ] Add pose reference image, URL and articulation dials.
 - [ ] MediaRecorder composite canvas export.
 - [ ] Generate Acrobot animations for THAG.
+
+## v0.11.5 — UX, provenance and media
+
+- [ ] Filter by notation author: Ivo, Guru, AI, unspecified.
+- [ ] Independent notation dialect filter.
+- [ ] Improve navigation between poses, machines and graphs.
+- [ ] Render public documentation within the application.
+- [ ] Pose reference pictures and external links.
+- [ ] Interactive 3D skeleton and articulation dials.
+- [ ] Pose-only sequences with inferred transitions.
+- [ ] Composite canvas recording via MediaRecorder.
+- [ ] Export WebM, MP4 and animated GIF.
+- [ ] THAG website integration with Acrobot renders.
+- [ ] Separate contributor datasets and licensing.
+- [ ] Zenodo documentation of coordinate conventions.
