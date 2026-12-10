@@ -1,0 +1,20 @@
+pose_id,code,output_alias,priority_input,fallback_input,status
+site_pose_bird,B,01_Cinematic Bird Pose in Golden Dojo Sunset.png,01_Cinematic Bird Pose in Golden Dojo Sunset.png,AcroYoga Guru and Prototype Bird Pose.png,local_link_not_bundled
+site_pose_back_bird,BB,02_Corrected Back Bird Acroyoga Pose.png,02_Corrected Back Bird Acroyoga Pose.png,bACK bIRD - Cyborg Acroyoga in Golden Light.png,local_link_not_bundled
+site_pose_bat,Ba,03_Golden AcroYoga Bat Pose.png,03_Golden AcroYoga Bat Pose.png,Futuristic Bat Pose Acroyoga.png,local_link_not_bundled
+site_pose_bow,Bo,04_Golden Dojo Acro-Yoga Bow.png,04_Golden Dojo Acro-Yoga Bow.png,Golden Bow Acro Yoga Duo.png,local_link_not_bundled
+site_pose_candlestick,Ca,05_Cyborg Candlestick in Sunlit Studio.png,05_Cyborg Candlestick in Sunlit Studio.png,Mirror-Perfect Shoulderstand Balance.png,local_link_not_bundled
+native_st,ST,06_Straddle Throne in the Sunlit Studio.png,06_Straddle Throne in the Sunlit Studio.png,,local_link_not_bundled
+site_pose_couch,Co,07_Golden Dojo Robot Couch Balance.png,07_Golden Dojo Robot Couch Balance.png,REF MODEL LULU ACROBOT _ Golden Vishnu Couch in the Acro Studio.png,local_link_not_bundled
+site_pose_star,Sr,08_Spanish Star Acroyoga in the Dojo.png,08_Spanish Star Acroyoga in the Dojo.png,Golden Star Acroyoga in the Sci-Fi Studio.png,local_link_not_bundled
+site_pose_floating_leaf,FL,site_pose_floating_leaf.png,09_Folded Leaf in Golden Light.png,folded leaf - Mirrored Acro Yoga in Golden Light.png,local_link_not_bundled
+site_pose_reverse_bird,rB,site_pose_reverse_bird.png,10_Golden Reverse Bird in Spanish Dojo.png,Cyborg REVERSE Bird Pose_ Hip-Supported Flight.png,local_link_not_bundled
+site_pose_sidestar,ss,site_pose_sidestar.png,11_Golden Sidestar Android Handshake.png,,local_link_not_bundled
+site_pose_whale,Wh,site_pose_whale.png,12_Golden Whale Pose in Andalusian Sunlight.png,Whale Industrial Gym Acroyoga Balance.png,local_link_not_bundled
+site_pose_foot_to_hands_f2h,F2H,site_pose_foot_to_hands_f2h.png,13_Golden Low Foot-to-Hand Acroyoga.png,Low Foot-to-Hands Balance.png,local_link_not_bundled
+site_pose_foot_to_shins_f2s,F2S,site_pose_foot_to_shins_f2s.png,14_F2S_Sunlit Acro-Yoga Balance in a Mediterranean Dojo.png,F2S Cyborg Flyer in Goldenlight Acroyoga.png,local_link_not_bundled
+site_pose_floating_paschi,FP,site_pose_floating_paschi.png,,Acro-Yoga floating paschi Android in Golden Light.png,local_link_not_bundled
+site_pose_reverse_throne,rTh,site_pose_reverse_throne.png,,Industrial Reverse Throne Balance.png,local_link_not_bundled
+site_pose_shin_to_foot_s2f,S2F,site_pose_shin_to_foot_s2f.png,,Golden Studio S2F Acroyoga Balance.png,local_link_not_bundled
+site_pose_shin_to_hands_s2h,S2H,site_pose_shin_to_hands_s2h.png,,S2H Sunlit Cyborg Acro Balance.png,local_link_not_bundled
+acro_pose_os,OS,acro_pose_os.png,,Cybernetic Acro-Yoga Outside sidestar Balance.png,local_link_not_bundled

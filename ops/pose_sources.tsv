@@ -1,0 +1,20 @@
+pose_id	preferred_anime_filename	fallback_finals_filename	mapping_note
+site_pose_bird	01_Cinematic Bird Pose in Golden Dojo Sunset.png	AcroYoga Guru and Prototype Bird Pose.png	General Bird illustration
+site_pose_back_bird	02_Corrected Back Bird Acroyoga Pose.png	bACK bIRD - Cyborg Acroyoga in Golden Light.png	Back Bird illustration
+site_pose_bat	03_Golden AcroYoga Bat Pose.png	Futuristic Bat Pose Acroyoga.png	Bat illustration
+site_pose_bow	04_Golden Dojo Acro-Yoga Bow.png	Golden Bow Acro Yoga Duo.png	Bow illustration
+site_pose_candlestick	05_Cyborg Candlestick in Sunlit Studio.png	Mirror-Perfect Shoulderstand Balance.png	Candlestick also Shoulderstand
+native_st	06_Straddle Throne in the Sunlit Studio.png		Straddle Throne; not generic Throne
+site_pose_couch	07_Golden Dojo Robot Couch Balance.png	REF MODEL LULU ACROBOT _ Golden Vishnu Couch in the Acro Studio.png	General Couch; fallback is reference-model illustration
+site_pose_star	08_Spanish Star Acroyoga in the Dojo.png	Golden Star Acroyoga in the Sci-Fi Studio.png	Star, not Side Star
+site_pose_floating_leaf	09_Folded Leaf in Golden Light.png	folded leaf - Mirrored Acro Yoga in Golden Light.png	Folded Leaf illustration
+site_pose_reverse_bird	10_Golden Reverse Bird in Spanish Dojo.png	Cyborg REVERSE Bird Pose_ Hip-Supported Flight.png	Reverse Bird, not Back Bird
+site_pose_sidestar	11_Golden Sidestar Android Handshake.png		Generic Side Star illustration; no side qualifier
+site_pose_whale	12_Golden Whale Pose in Andalusian Sunlight.png	Whale Industrial Gym Acroyoga Balance.png	Whale illustration
+site_pose_foot_to_hands_f2h	13_Golden Low Foot-to-Hand Acroyoga.png	Low Foot-to-Hands Balance.png	Low F2H illustration; subtype not inferred
+site_pose_foot_to_shins_f2s	14_F2S_Sunlit Acro-Yoga Balance in a Mediterranean Dojo.png	F2S Cyborg Flyer in Goldenlight Acroyoga.png	F2S filename mapped to Foot-to-Shins registry ID; review geometry
+site_pose_floating_paschi		Acro-Yoga floating paschi Android in Golden Light.png	Floating Paschi
+site_pose_reverse_throne		Industrial Reverse Throne Balance.png	Reverse Throne (not Reverse Straddle Throne)
+site_pose_shin_to_foot_s2f		Golden Studio S2F Acroyoga Balance.png	S2F illustration
+site_pose_shin_to_hands_s2h		S2H Sunlit Cyborg Acro Balance.png	S2H illustration
+acro_pose_os		Cybernetic Acro-Yoga Outside sidestar Balance.png	Outside Side Star only

@@ -1,0 +1,26 @@
+name: Machine or sequence proposal
+description: Submit pose names, with optional rotation notation
+title: "[Machine] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Machine name
+    validations:
+      required: true
+  - type: textarea
+    id: poses
+    attributes:
+      label: Ordered poses
+      description: Pose names are enough; repeat the first pose if the route closes.
+      placeholder: Pose A → Pose B → Pose A
+    validations:
+      required: true
+  - type: textarea
+    id: notation
+    attributes:
+      label: Optional notation, dialect, frame and contacts
+  - type: textarea
+    id: reference
+    attributes:
+      label: References, attribution and uncertainties

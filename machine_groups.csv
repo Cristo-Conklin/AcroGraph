@@ -1,0 +1,11 @@
+﻿root_machine_id,root_name,variant_machine_id,variant_name,variant_label,relationship_evidence,route_preserved,status_preserved
+native_machine_catherines_wheel,Catherine's Wheel,acro_variant_rewind_catherine_s_wheel,Rewind Catherine's Wheel,Rewind,Unambiguous Rewind/Reverse name prefix; display grouping only,Bird [-X/4] Reverse Foot-to-Hand [-X/4] Reverse Back Bird [-X/4] Shoulder Stand [-X/4] Bird,parsed
+native_machine_catherines_wheel,Catherine's Wheel,acro_variant_reverse_catherine_s_wheel,Reverse Catherine's Wheel,Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,RB [?] RCa [?] BB [?] F2H [?] RB,needs_review
+native_machine_trap_door,Trap Door,acro_variant_rewind_trap_door,Rewind Trap Door,Rewind,Unambiguous Rewind/Reverse name prefix; display grouping only,RB [X/4] F2H [X/4] BB [0] IBB L (Z) [X/2] IS R (Z) [0] RB,parsed
+native_machine_trap_door,Trap Door,acro_variant_reverse_trap_door,Reverse Trap Door,Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,B [?] RBB [?] RF2H [?] B,needs_review
+native_machine_boomerang,Boomerang,acro_variant_rewind_boomerang,Rewind Boomerang,Rewind,Unambiguous Rewind/Reverse name prefix; display grouping only,MS L [-Y/4 -X/4 -Y/4] RIS R [-Y/4 -X/4 -Y/4] MS L,parsed
+native_machine_boomerang,Boomerang,acro_variant_reverse_boomerang,Reverse Boomerang,Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,MRS L [?] IS R [?] MRS L,needs_review
+native_machine_boomerang,Boomerang,acro_variant_rewind_reverse_boomerang,Rewind Reverse Boomerang,Rewind + Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,MRS L [?] IS R [?] MRS L,needs_review
+native_machine_rotisserie,Rotisserie,acro_variant_rewind_rotisserie,Rewind Rotisserie,Rewind,Unambiguous Rewind/Reverse name prefix; display grouping only,IS R [-X/2] ROS L [-X/2] IS R,parsed
+native_machine_rotisserie,Rotisserie,acro_variant_reverse_rotisserie,Reverse Rotisserie,Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,RIS R [?] OS L [?] RIS R,needs_review
+native_machine_rotisserie,Rotisserie,acro_catalog_rewind_reverse_rotisserie,Rewind Reverse Rotisserie,Rewind + Reverse,Unambiguous Rewind/Reverse name prefix; display grouping only,,needs_review

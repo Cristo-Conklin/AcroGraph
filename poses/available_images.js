@@ -1,0 +1,1 @@
+window.ACROGRAPH_AVAILABLE_IMAGES = [];
