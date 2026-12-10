@@ -51,3 +51,11 @@ content must be clear before incorporation.
 See the [user guide](docs/USER_GUIDE.md) and
 [proposed contribution and licensing terms](docs/LICENSING.md).
 The licensing proposal is not yet a binding grant or an assignment.
+
+## Contribution licensing
+
+Please review [our contribution terms](docs/LICENSING.md)
+before submitting material for inclusion.
+
+Explicit acceptance is required for the additional
+commercial licensing permissions described there.

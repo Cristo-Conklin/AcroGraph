@@ -45,3 +45,17 @@ https://theacroguru.com/ · THE MAP IS THE PRODUCT.
 
 Public distribution and reuse terms must be confirmed by the authors and
 contributors before release; this candidate does not grant a new licence.
+
+## Collaborative testing
+
+[UX testing checklist](docs/UX_TESTING.md)
+
+[License](LICENSE.md) |
+[Contribution licensing](docs/LICENSING.md)
+
+## Collaborative testing
+
+[UX testing checklist](docs/UX_TESTING.md)
+
+[License](LICENSE.md) |
+[Contribution licensing](docs/LICENSING.md)
