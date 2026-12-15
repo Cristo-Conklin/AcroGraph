@@ -1,3 +1,10 @@
+## Free Fly cockpit — public v0.11.7 UX follow-up (2026-12-15)
+
+- Desktop: shared player and timeline at left; Where next, Autopilot, search, ranked destinations and pagination at right. Mobile uses a vertical layout.
+- Path & details jumps to the route, formula, match, saved paths/export and discovery controls. Where next returns to the destination controls.
+- Studio retains its own heading outside Free Fly. No changes to pose or machine data, rotation calculations, path selection or Autopilot policy.
+- Public demo: https://cristo-conklin.github.io/AcroGraph/ . Articulation and physical feasibility remain unvalidated research directions.
+
 # AcroGraph v0.11.6 — Free Flight release review
 
 - Verified v0.11.6 overlay against v0.11.5 base hashes.

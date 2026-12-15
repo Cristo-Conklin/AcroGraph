@@ -80,6 +80,9 @@ orientation match is not proof of a physically feasible machine.
 Full occurrence-level path editing, simplified game controls and
 pose-to-motion inference for arbitrary `[?]` operators are planned.
 
+
+**Cockpit navigation:** On desktop the player and Where next panel sit side by side; on mobile they stack vertically. Use **↓ Path & details** to inspect the route, formula and match, saved paths/export or start/discovery settings. Use **↑ Where next?** to return to the destination controls. Autopilot and Step remain accessible above the choices.
+
 ## 4. Save, export, share and restore
 
 Local edits and saved sequences are browser-local, not automatically

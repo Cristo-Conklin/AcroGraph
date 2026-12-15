@@ -278,6 +278,39 @@ body.freefly-mode #ffGameControls button,body.freefly-mode #ffChoices button{min
 }
 @media(max-width:600px){body.freefly-mode #ffChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="freefly-cockpit-v1">
+/* Only Free Fly; leave ordinary Studio and Academy layouts intact. */
+body.freefly-mode>header{display:none}
+@media(min-width:900px) and (min-height:540px){
+ body.freefly-mode:not(.inspector-open)>main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ body.freefly-mode:not(.inspector-open)>main>section.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,38%);grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:4px 10px;overflow:hidden;min-height:0}
+ body.freefly-mode:not(.inspector-open) #viewportToolbar{grid-area:1/1}
+ body.freefly-mode:not(.inspector-open) #viewWorkspace{grid-area:2/1;min-height:0;height:100%;width:100%;min-width:0}
+ body.freefly-mode:not(.inspector-open) #viewWorkspace #stage{min-height:0}
+ body.freefly-mode:not(.inspector-open) #renderTransport{grid-area:3/1;min-width:0}
+ body.freefly-mode:not(.inspector-open) #miniPlayerMeta{grid-area:4/1;min-width:0}
+ body.freefly-mode:not(.inspector-open) #simpleTransport{grid-area:5/1;min-width:0}
+ body.freefly-mode:not(.inspector-open) #inspectorBar{grid-area:6/1}
+ body.freefly-mode:not(.inspector-open) #freeFlyPanel{grid-area:1/2/7/3;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;align-content:start;margin:0;padding:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+ body.freefly-mode #freeFlyPanel>*{grid-column:1/-1;min-width:0;margin:0}
+ body.freefly-mode #freeFlyPanel>label:has(#ffSort),body.freefly-mode #freeFlyPanel>label:has(#ffDestination){grid-column:auto}
+ body.freefly-mode #freeFlyPanel h2{font-size:18px}
+ body.freefly-mode #ffCurrent{font-size:12px;overflow-wrap:anywhere}
+ body.freefly-mode #ffChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ body.freefly-mode #ffChoices button{font-size:13px;min-height:42px;padding:6px;overflow-wrap:anywhere}
+ body.freefly-mode #ffAutoControls{padding:0;gap:5px;flex-wrap:wrap}
+ body.freefly-mode #ffAutoStatus{flex:1 1 100%;font-size:11px}
+ body.freefly-mode #ffGameControls button,body.freefly-mode #ffGameNav button{padding:4px 7px;font-size:12px}
+ body.freefly-mode #ffPathChips{max-height:85px;overflow:auto}
+ body.freefly-mode #ffFormula{max-height:85px;overflow:auto}
+}
+</style>
+<style id="freefly-details-v1">
+#ffDetailsHeading{scroll-margin-block-start:12px}
+#ffJumpDetails,#ffJumpTop{border-color:var(--mint);color:var(--mint)}
+#ffGameNav #ffJumpDetails{margin-left:auto}
+#ffDetailsHeading:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+</style>
 </head>
 <body><header><div><div class="eyebrow">AcroGraph · independent research branch</div><h1>Flyer Studio v0.16.3</h1><div class="muted">One rig · Rotation Lab · rendering prototype v0.16.3 · Author overlays · Mr Snowman Acro · Android · local front/back projection</div></div><small>OFFLINE · NO EXTERNAL DEPENDENCIES</small></header>
 <main><section class="panel"><div id="viewportToolbar"><div class="toolbar" id="modes"><button data-mode="skeleton">Skeleton</button><button data-mode="volume" class="active">Volumetric SVG</button><button data-mode="mesh">Rigid 3D</button><button data-mode="surface">Continuous mesh</button></div>
@@ -306,15 +339,15 @@ body.freefly-mode #ffGameControls button,body.freefly-mode #ffChoices button{min
 <section id="freeFlyPanel" hidden class="divider">
 <h2>Where next? <small class="note">· Free Fly</small></h2>
 <p id="ffCurrent" class="readout"></p>
-<div id="ffGameControls"><button id="ffUndo">Undo</button><button id="ffReset">Reset</button><button id="ffReplay">Replay</button><button id="ffSave">Save</button><button id="ffAdvancedToggle" aria-expanded="false">[+] Advanced</button></div>
 <p class="note">Symbolic orientation preview · contacts and physical feasibility unverified.</p>
 <div class="toolbar" id="ffAutoControls"><button type="button" id="ffAuto">▶ Autopilot</button><button type="button" id="ffStep">Step</button><small id="ffAutoStatus" aria-live="polite" class="note">Registered edges only · max 32 steps per draft</small></div>
 <label class="control">Sort destinations<select id="ffSort"><option value="evidence">Evidence frequency</option><option value="name">Destination name</option></select></label>
 <label class="control">Destination family<select id="ffDestination"><option value="">All destination families</option></select></label>
 <label class="control">Find outgoing paths<input id="ffFilter" type="search" placeholder="Family, pose, operator, machine…"></label>
 <div id="ffChoices" class="controls"></div>
-<div class="toolbar" id="ffGameNav"><button id="ffPrev">←</button><small id="ffPage" class="note"></small><button id="ffNext">→</button></div>
-<h3>Flight path</h3><div id="ffPathChips"></div>
+<div class="toolbar" id="ffGameNav"><button id="ffPrev">←</button><small id="ffPage" class="note"></small><button id="ffNext">→</button><button type="button" id="ffJumpDetails" aria-controls="ffDetailsHeading">↓ Path &amp; details</button></div>
+<div id="ffGameControls"><button id="ffUndo">Undo</button><button id="ffReset">Reset</button><button id="ffReplay">Replay</button><button id="ffSave">Save</button><button id="ffAdvancedToggle" aria-expanded="false">[+] Advanced</button></div>
+<h3 id="ffDetailsHeading" tabindex="-1">Flight path</h3><div class="toolbar"><button type="button" id="ffJumpTop" aria-controls="freeFlyPanel">↑ Where next?</button></div><div id="ffPathChips"></div>
 <div id="ffPathEdit" hidden class="divider"><label class="control">Replace selected transition<select id="ffReplacement"></select></label><div class="toolbar"><button id="ffReplace">Replace</button><button id="ffTruncate">Remove from here</button><button id="ffCloseEdit">Cancel</button></div><small class="note">Replacement must keep both endpoint identities. Removing a step removes its suffix to preserve connectivity.</small></div>
 <p id="ffFormula" class="readout"></p><p id="ffMatch" class="note" role="status"></p>
 <details id="ffSaveOptions"><summary>Saved paths and export</summary>
@@ -2512,4 +2545,20 @@ if(location.hash==='#free-fly')window.acroFreeFly.open();
 })();
 </script><script>
 window.acroAcademy={show(key){if(!Object.hasOwn(anchors,key))return false;window.acroFreeFly?.leave();if(!$('researchTransport').hidden)$('blExit').click();exitRoute();setAnchor(key);S.mode='volume';S.zoom=1.5;document.body.classList.add('academy-preview');$('guideView').value='off';setViewMode('watch');setStudioInspector(false);render();return true;}};
+</script><script id="freefly-details-navigation">
+(()=>{
+ const panel=document.getElementById('freeFlyPanel');
+ const heading=document.getElementById('ffDetailsHeading');
+ const down=document.getElementById('ffJumpDetails');
+ const up=document.getElementById('ffJumpTop');
+ down.addEventListener('click',()=>{
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+ });
+ up.addEventListener('click',()=>{
+   document.getElementById('ffFilter').focus({preventScroll:true});
+   panel.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+   panel.scrollTop=0;
+ });
+})();
 </script></body></html>
