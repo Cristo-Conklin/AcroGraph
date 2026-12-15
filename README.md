@@ -1,5 +1,13 @@
 # AcroGraph
 
+
+<!-- freefly-preview -->
+[![AcroGraph Free Fly cockpit](docs/media/freefly-cockpit.png)](https://cristo-conklin.github.io/AcroGraph/)
+
+**[Launch AcroGraph ↗](https://cristo-conklin.github.io/AcroGraph/)**
+<!-- /freefly-preview -->
+
+
 **The graph-based exploration of AcroYoga.**
 
 The AcroGuru / AcroBible · mini-sprint candidate v0.11.7
