@@ -1,0 +1,28 @@
+name: AcroGraph CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: AcroGraph validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify manifest
+        run: sha256sum --strict -c SHA256SUMS.txt
+      - name: Verify embedded Studio
+        run: python3 ops/sync_studio.py --check
+      - name: Contribution intake tests
+        run: python3 -m unittest discover -s ops -p 'test_contribution_merge.py' -v
