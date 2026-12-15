@@ -26,4 +26,4 @@ Commercial organizational use requires a separate agreement.
 
 Ivo’s submitted machine-notation set is included under LNCL v1.2 with his permission, preserving attribution. Other third-party rights remain unchanged.
 
-Project contact: cristo@theacroguru.com.
+Project contact: [THAG contact](https://theacroguru.com/contact/).

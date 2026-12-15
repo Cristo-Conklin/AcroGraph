@@ -54,4 +54,4 @@ The incoming contribution agreement is a separate proposal, not an automatic gra
 
 ## Contact and first update workflow
 
-Send new machine transcriptions to Ivo, with `cristo@theacroguru.com` in CC. The two new transcriptions are a proposed first end-to-end test: original notation, attribution, source, review, JSON/CSV/embedded representation reconciliation, PR and release. No commitment or grant is inferred for future submissions.
+Send new machine transcriptions to Ivo, with THAG in CC via the [contact page](https://cristo-conklin.github.io/AcroGraph/?view=contact#acrograph-contact). The two new transcriptions are a proposed first end-to-end test: original notation, attribution, source, review, JSON/CSV/embedded representation reconciliation, PR and release. No commitment or grant is inferred for future submissions.

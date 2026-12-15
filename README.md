@@ -36,7 +36,7 @@ https://cristo-conklin.github.io/AcroGraph/ (only once Pages is configured).
 Pose references, new machine sequences and corrections are welcome.
 Use [GitHub Issues](https://github.com/Cristo-Conklin/AcroGraph/issues)
 or [pull requests](https://github.com/Cristo-Conklin/AcroGraph/pulls).
-The application also offers an email submission link to Ivo for notation, with THAG (cristo@theacroguru.com) in CC,
+The application also offers an email submission link to Ivo for notation, with THAG in CC (via the [contact page](https://cristo-conklin.github.io/AcroGraph/?view=contact#acrograph-contact)),
 with the subject prefix `[AcroGraph]`. Responses are voluntary and best effort.
 
 ## Project

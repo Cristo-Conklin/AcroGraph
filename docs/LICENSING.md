@@ -57,4 +57,4 @@ the project context. [The OSI Rant — Free code, expensive freedom](https://the
 Existing MIT grants (if any) remain valid for earlier copies; the LNCL decision does not revoke them. Incoming contribution terms remain a separate proposal requiring affirmative acceptance. This draft does not change existing OKC licenses or
 relicense earlier contributions outside the authorized machine set.
 
-See [release notice](../LICENSE.md) and [full license](LICENSE.md). Project contact: `cristo@theacroguru.com`.
+See [release notice](../LICENSE.md) and [full license](LICENSE.md). Project contact: [THAG contact](https://theacroguru.com/contact/).

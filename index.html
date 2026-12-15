@@ -656,7 +656,7 @@ The PDF uses SS for Shoulder Stand; AcroGraph translates this to Ca (Candlestick
 <a class="research-item" href="docs/LICENSING.md" target="_blank" rel="noopener" data-rstatus="Guide"><span>LNCL v1.2 · Licensing &amp; credit</span><small>LNCL v1.2 · scope &amp; credit ↗</small></a>
 <a class="research-item" href="CONTRIBUTING.md" target="_blank" rel="noopener" data-rstatus="Contribute"><span>Contribution guide</span><small>Contribute ↗</small></a>
 </div></section>
-<section class="card mt15 research-group"><div class="cardhd"><strong>Submit a machine or correction</strong></div><div class="cardbody research-grid">
+<section id="acrograph-contact" class="card mt15 research-group"><div class="cardhd"><strong>Submit a machine or correction</strong></div><div class="cardbody research-grid">
 <a class="research-item" href="https://github.com/Cristo-Conklin/AcroGraph/issues/new/choose" target="_blank" rel="noopener" data-rstatus="Contribute"><span>GitHub Issues</span><small>Contribute ↗</small></a>
 <a class="research-item" href="https://github.com/Cristo-Conklin/AcroGraph/pulls" target="_blank" rel="noopener" data-rstatus="Contribute"><span>Pull requests</span><small>Contribute ↗</small></a>
 </div><div class="cardbody"><div class="actions" style="flex-wrap:wrap"><button type="button" class="btn" id="acrographContact">Open email</button><button type="button" class="btn" id="copyMaintainers">Copy addresses</button><button type="button" class="btn" id="copySubmission">Copy submission</button></div><p id="contactStatus" class="keyhint" role="status"></p><p class="subtitle">Ivo: notation and machine submissions. THAG: development and coordination (CC). Pose names alone are welcome. Best-effort volunteer review.</p></div></section>
@@ -2902,6 +2902,7 @@ function install(rootId,fieldId){
 install('machineRouteBuilder','notationInput');install('sequenceRouteBuilder','sequenceRoute');
 // Share a route's public ID, not private/local data.
 const params=new URLSearchParams(location.search);
+if(params.get('view')==='contact'){switchPage('research');requestAnimationFrame(()=>document.getElementById('acrograph-contact').scrollIntoView({block:'start'}));}
 const shared=params.get('machine');
 if(shared&&db.machines.some(m=>m.id===shared)){selectMachine(shared);if(params.get('view')==='orb'){if(['ordered','compound'].includes(params.get('execution')))$id('orbExecution').value=params.get('execution');$id('atlasSearch').value=machine().name;switchPage('atlas');}}
 window.acroShareOrb=(m,kind,button)=>{

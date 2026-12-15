@@ -101,7 +101,7 @@ or a complete cross-browser validation.
 - Pose articulation: edit separate candidate poses; link credited reference photos and video URLs/timecodes; compare rendered and reference states; share small GIF/SVG or video samples.
 - Research: compare sequential versus compound rotation with identical starting frame and pose, explicit intrinsic/extrinsic convention and order; show where endpoints/intermediates differ, record SO(3) matrices/quaternions, translation/contact constraints separately. Prepare Zenodo methods note only after reproducible tests, plus LinkedIn/IG demos and outreach to robotics developers.
 - Ivo's two new transcriptions: test incoming email/JSON → reviewed diff → attributed DB update → embedded regeneration → release; ask after public demo link.
-- Project contact: `cristo@theacroguru.com`; Ivo for notation submissions, THAG in CC. Verify delivery before public release.
+- Project contact: [THAG contact](https://theacroguru.com/contact/); Ivo for notation submissions, THAG in CC. Verify delivery before public release.
 - LNCL v1.3 discussion: incoming contribution grant, fork continuity, provenance, existing grants, commercial sublicensing and dispute/exit handling. Invite issues; not an enacted license.
 
 ## v0.11.7 mini-sprint candidate (2026-12-15)
@@ -111,7 +111,7 @@ or a complete cross-browser validation.
 - Autopilot prototype: registered playable edges only; least-visited preference; 32-step draft cap; pause, step and save/export via existing draft controls. Dead ends stop explicitly. Not endless streaming.
 - Academy: Ivo notation and illustrative unnamed poses with eight choices and score; future Guru Shorts, AYI source comparisons, machine recognition from formula, graph or playback.
 - Next: infinite walker with bounded history and range export, AcrobaTV original satirical assets, articulation and media refs, community issues, reproducible SO(3) comparison and AcroBot research.
-- Project contact: `cristo@theacroguru.com`; Ivo for notation submissions, THAG in CC. Verify delivery before public release.
+- Project contact: [THAG contact](https://theacroguru.com/contact/); Ivo for notation submissions, THAG in CC. Verify delivery before public release.
 
 ## v0.11.7 — mini-sprint status
 
@@ -132,3 +132,11 @@ or a complete cross-browser validation.
 - [ ] Sequential vs compound SO(3) tests: frame convention, composition order, quaternion/matrix equivalence, reproducible render fixtures.
 - [ ] Separate kinematic visualization, feasibility, balance and dynamics. No physical or robot execution validation claimed.
 - [ ] Collaborative UX checks: clean browser, keyboard/mobile, draft export/import, notation correction, provenance, contribution via issue/email/PR and two new transcriptions.
+
+### Stable deep links and social cards
+
+- [x] Existing machine and Orb URL parameters (public, unchanged machine records).
+- [ ] Extend URL routing to pose IDs, atlas filters, published sequence IDs and lessons; validate unknown IDs and browser history.
+- [ ] Copy/share controls for reviewed records; never serialize private local drafts into URLs by default.
+- [ ] Generate static share landing pages with canonical URLs, titles, descriptions and credited Orb PNG previews for Facebook/LinkedIn; retain SVG export and the project favicon.
+- [ ] Link reviewed records from THAG; test navigation, refresh, back/forward and mobile.
