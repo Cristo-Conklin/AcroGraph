@@ -60,6 +60,40 @@ python3 ops/contribution_merge.py \
 
 Include the same `--baseline` option if used during review. Replace the placeholders; the output directory must not already exist. The tool writes `staging_database.json`, `review.json` and `receipt.json`. It does not overwrite the current database.
 
+### Existing machine reported as new
+
+If intake reports `Existing machine name/alias; use existing target`, the name is already in the database. Do not create a duplicate or change the submitted JSON silently. Keep the original export. Ask the contributor to confirm the existing machine and whether the proposal is an alternative notation, a different execution or unresolved. In Contributor Studio, create a new entry using **Add notation / execution variant**, the existing machine ID, and the unchanged original notation. Preserve all references, notes and credits. Only add the notator role if confirmed. Export and review the corrected proposal again. A maintainer may prepare the corrected proposal for the contributor to confirm.
+
+### Prepare a pull request (evidence only)
+
+Once an entry is reviewed, the contributor has confirmed any maintainer edits, and public sharing/attribution/license terms are agreed, a maintainer with Git access can prepare a small PR. The proposal and review report are evidence; they do not activate any graph routes. Keep private submissions and staging databases outside the public repository.
+
+From a clean checkout of `main`:
+
+```bash
+git pull --ff-only origin main
+git switch -c dev/contribution-example
+mkdir -p contributions/example
+# Replace these paths with your reviewed, publishable files.
+cp /path/to/confirmed-proposal.json contributions/example/proposal.json
+cp /path/to/review.json contributions/example/review.json
+# Add a README with author/credit, source, permission terms,
+# original submission reference (or hash), and unresolved questions.
+# Update SHA256SUMS.txt using the actual new/changed files.
+sha256sum contributions/example/proposal.json \
+  contributions/example/review.json \
+  contributions/example/README.md >> SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
+python3 ops/sync_studio.py --check
+python3 -m unittest discover -s ops -p 'test_contribution_merge.py' -v
+git diff --check
+git add contributions/example SHA256SUMS.txt
+git commit -m "Record reviewed contribution evidence"
+git push -u origin dev/contribution-example
+```
+
+This example assumes all three files are new and the README has been created. Use a unique branch/directory, do not append duplicate manifest entries, and stop if a check fails. Open a PR into `main` with the original submission ID, the review digest, attribution and unresolved questions. The contributor or a maintainer can prepare a PR; merging needs repository permission and review. For a first pilot it is also fine to keep the evidence private until semantic review is complete.
+
 ### From review to publication
 
 Staging stores contributions as evidence, not active machines or graph routes. Do not copy the staging file over `database.json`. Semantic integration, pose and frame mapping, derived CSV/embedded data regeneration, tests and a reviewed PR remain separate steps. These are not automated by v0.2. Repository write and merge permissions are separate from a local contributor profile.

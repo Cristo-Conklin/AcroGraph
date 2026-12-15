@@ -1,0 +1,70 @@
+{
+  "schema": "acrograph.contribution.batch.v0.2",
+  "contributor": "Ivo",
+  "baseline_sha256": "e468045ad1ce0ade5754a32cc5993653f738972d59799d80ba25d22e82bbe710",
+  "entries": [
+    {
+      "schema": "acrograph.contribution.v0.1",
+      "operation": "add_variant",
+      "contributor": "Ivo",
+      "baseline_sha256": "e468045ad1ce0ade5754a32cc5993653f738972d59799d80ba25d22e82bbe710",
+      "target": {
+        "id": "site_machine_attitude",
+        "name": "Attitude"
+      },
+      "base": {
+        "id": "site_machine_attitude",
+        "name": "Attitude",
+        "raw": "B [-y/4 -x/4] ROSS [-x/2 -z/4] rF2H [-x/4] B",
+        "routes": [
+          {
+            "label": "Guru · 2026-11-24",
+            "raw": "B [-y/4 -x/4] ROSS [-x/2 -z/4] rF2H [-x/4] B",
+            "rotationFrame": "",
+            "status": "practitioner_transcription"
+          },
+          {
+            "label": "Guru transcription",
+            "raw": "B [-y/4 -x/4] ROSS [-x/2 -z/4] rF2H [-x/4] B",
+            "rotationFrame": "",
+            "status": "WIP"
+          }
+        ],
+        "alternatives": [
+          {
+            "label": "Guru · 2026-11-24",
+            "raw": "B [-y/4 -x/4] ROSS [-x/2 -z/4] rF2H [-x/4] B",
+            "rotationFrame": "",
+            "status": "practitioner_transcription"
+          },
+          {
+            "label": "Guru transcription",
+            "raw": "B [-y/4 -x/4] ROSS [-x/2 -z/4] rF2H [-x/4] B",
+            "rotationFrame": "",
+            "status": "WIP"
+          },
+          {
+            "label": "Derived fixed-axis equivalent · AI",
+            "raw": "B [-Z/4 -Y/4] ROSS [-Y/2 Z/4] rF2H [X/4] B",
+            "rotationFrame": "world",
+            "status": "mathematical_candidate"
+          }
+        ]
+      },
+      "change": {
+        "notation": "Bird [-Z/4 -Y/4] RIS R [-Y/4 Z/4] RIBB L (Z) [X/4] RF2H [X/4] Bird",
+        "variant_type": "unresolved",
+        "references": [],
+        "notes": ""
+      },
+      "credits": [
+        {
+          "name": "Ivo",
+          "roles": [
+            "contributor"
+          ]
+        }
+      ]
+    }
+  ]
+}
