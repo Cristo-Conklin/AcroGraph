@@ -1,7 +1,7 @@
 # Contributing to AcroGraph
 
 Two channels: GitHub Issues / pull requests, or the email composer in the
-application's public Resources panel (both maintainers, `[AcroGraph]` subject).
+application's public Resources panel (Ivo for notation, with THAG in CC, `[AcroGraph]` subject).
 No requirement to use GitHub or learn full transition notation.
 
 ## Machine / sequence submission
@@ -33,7 +33,7 @@ content must be clear before incorporation.
 
 ## Submitting local edits or an exported JSON
 
-1. Export a backup from Library → Data & export before editing.
+1. Export a backup from Explore → Data & export before editing.
 2. Edit a local draft and export the updated JSON. Identify changed record IDs,
    original formula, proposed formula, attribution and verification status.
 3. Attach a reviewed JSON file or a minimal excerpt to an issue or email;
@@ -50,12 +50,8 @@ content must be clear before incorporation.
 
 See the [user guide](docs/USER_GUIDE.md) and
 [proposed contribution and licensing terms](docs/LICENSING.md).
-The licensing proposal is not yet a binding grant or an assignment.
+The incoming contribution agreement is a separate proposal, not an automatic grant or assignment. Ivo’s consent to LNCL for his submitted machine set does not automatically cover future contributions.
 
-## Contribution licensing
+## Contact and first update workflow
 
-Please review [our contribution terms](docs/LICENSING.md)
-before submitting material for inclusion.
-
-Explicit acceptance is required for the additional
-commercial licensing permissions described there.
+Send new machine transcriptions to Ivo, with `cristo@theacroguru.com` in CC. The two new transcriptions are a proposed first end-to-end test: original notation, attribution, source, review, JSON/CSV/embedded representation reconciliation, PR and release. No commitment or grant is inferred for future submissions.

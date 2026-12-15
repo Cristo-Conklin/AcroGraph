@@ -2,7 +2,7 @@
 
 **The graph-based exploration of AcroYoga.**
 
-The AcroGuru / AcroBible · Experimental UX candidate v0.11.5
+The AcroGuru / AcroBible · mini-sprint candidate v0.11.7
 (based on Orb Atlas v0.11.3 and Flyer Studio v0.16.3).
 
 > Poses are the alphabet. Flows are the bridge. Machines are the grammar.
@@ -27,7 +27,7 @@ https://cristo-conklin.github.io/AcroGraph/ (only once Pages is configured).
 - [Roadmap](docs/ROADMAP.md)
 - [Contributions](CONTRIBUTING.md)
 - [Release notes](docs/RELEASE_NOTES.md)
-- [Proposed licensing and contribution terms](docs/LICENSING.md)
+- [Licensing scope and proposed incoming contribution terms](docs/LICENSING.md)
 - [Validation and known limits](docs/VALIDATION.md)
 - [Previous Orb Atlas notes](docs/history/v0.11.3.md)
 
@@ -36,26 +36,13 @@ https://cristo-conklin.github.io/AcroGraph/ (only once Pages is configured).
 Pose references, new machine sequences and corrections are welcome.
 Use [GitHub Issues](https://github.com/Cristo-Conklin/AcroGraph/issues)
 or [pull requests](https://github.com/Cristo-Conklin/AcroGraph/pulls).
-The application also offers an email submission link to both maintainers,
+The application also offers an email submission link to Ivo for notation, with THAG (cristo@theacroguru.com) in CC,
 with the subject prefix `[AcroGraph]`. Responses are voluntary and best effort.
 
 ## Project
 
 https://theacroguru.com/ · THE MAP IS THE PRODUCT.
 
-Public distribution and reuse terms must be confirmed by the authors and
-contributors before release; this candidate does not grant a new licence.
+LNCL v1.2 is selected for the application, original THAG material and Ivo’s authorized machine contributions. This review snapshot is not cleared for public distribution: verify the bundled [license](LICENSE.md), verify contact delivery and audit remaining third-party material. See [release gate](docs/RELEASE_GATE_v0.11.6.md).
 
-## Collaborative testing
-
-[UX testing checklist](docs/UX_TESTING.md)
-
-[License](LICENSE.md) |
-[Contribution licensing](docs/LICENSING.md)
-
-## Collaborative testing
-
-[UX testing checklist](docs/UX_TESTING.md)
-
-[License](LICENSE.md) |
-[Contribution licensing](docs/LICENSING.md)
+Licensing rationale: [The OSI Rant](https://theacroguru.substack.com/p/the-osi-rant-free-code-expensive).

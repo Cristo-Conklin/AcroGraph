@@ -1,0 +1,3 @@
+# v0.11.6 — player-first review
+
+Owner rejected the floating-HUD layout. This candidate removes that HUD, restores the normal transport and seek/time bar in Free Flight, and retains the original overlay's graph editing and saved drafts. Machine mode keeps its Sequential/Compound controls; Free Flight does not expose a compound toggle for arbitrary paths. In Free Flight, Advanced opens the existing research controls. Stage is prioritized with a scrollable panel; the earlier 80% target is not asserted because controls must remain accessible. No database or rotation mathematics edits. Source and embedded fallback synchronized. This is a review candidate, not a published release.

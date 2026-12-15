@@ -1,64 +1,60 @@
-# AcroGraph — Licensing and Contributions
+# AcroGraph — release licensing and proposed incoming contribution terms
 
-## Application
+**Release scope decision recorded 2026-12-15; public distribution still requires the complete license and a rights review.**
 
-The AcroGraph engine, interface and project-owned material
-are licensed under Luna Non-Commons License v1.2.
+The maintainer has selected the Luna Non-Commons License v1.2 (LNCL) to
+the application and original THAG-authored work for which the project
+holds the relevant rights. This follows the human-first approach developed
+in [OKCompressor](https://github.com/OKCompressor/core).
 
-- Full license: [LICENSE.md](LICENSE.md)
-- Independent human use remains free.
-- Commercial organizational use requires reciprocity
-  or a separate commercial agreement.
+- [LNCL summary](https://github.com/OKCompressor/core/blob/main/LICENSE.md)
+- [Canonical license text](https://github.com/OKCompressor/core/blob/main/docs/LICENSE.md)
+- SPDX identifier: `LicenseRef-Luna-Non-Commons-1.2`
 
-## Contributions
+Before public release, verify and retain the complete, reviewed version
+of the applicable license, add correct copyright notices and define the
+scope of covered works. A link is not a substitute for the complete text
+where LNCL requires it. LNCL is a custom source-available human-use and
+commercial-reciprocity license, not an OSI-approved open-source license.
 
-Contributors retain their authorship and attribution.
+## Scope and third-party material
 
-By explicitly accepting these contribution terms,
-contributors grant the project a worldwide, perpetual,
-royalty-free, non-exclusive license to use, modify,
-reproduce, distribute, sublicense and commercially
-license their submitted contributions.
+- Application and original THAG-authored code/data: LNCL v1.2, to the extent rights are held. Source-available release mode.
+- Ivo's 25 submitted machine notations: LNCL v1.2 selected with Ivo's express permission reported by the maintainer on 2026-12-15. Preserve attribution and original formulas. This is not a copyright assignment or blanket commercial sublicensing grant.
+- Other third-party records, references and assets: retain their actual
+  applicable rights and notices; do not apply LNCL or MIT by assumption.
+- Private research: not part of the intended public distribution.
+- Mixed database and embedded representations: audit before distribution.
 
-Contributors must have the necessary rights to grant
-these permissions.
+## Proposed incoming contribution terms
 
-Contributions do not create an obligation to provide
-future work, maintenance or support.
+The project needs the ability to maintain, integrate, distribute and
+commercially license its work. A proposed contribution arrangement is a
+worldwide, royalty-free, non-exclusive, sublicensable license from the
+contributor to the project maintainers, covering the rights necessary to
+use, modify, reproduce, distribute, incorporate and commercially relicense
+the submitted contribution, to the extent the contributor holds those rights.
 
-Substantial contributions may be subject to separate
-negotiated agreements. Contact us before submission
-if you wish to discuss alternative arrangements.
+Contributors retain authorship and copyright unless a separate express
+assignment is agreed. A contributor must have authority to grant the agreed
+rights. This proposal requires clear affirmative acceptance before
+incorporation; it is not retroactive and is not triggered merely by an
+issue, email or pull request. A separate written agreement can be negotiated
+where an assignment, payment or different license is appropriate.
 
-## Independent datasets
+Substantial work merits a conversation about scope, recognition, compensation
+and rights before it is performed. No contributor or maintainer is obliged
+to provide continuing labor or support.
 
-Separately licensed contributions retain their own terms.
+## Why this approach?
 
-Ivo's machine notation contributions are candidates
-for separate MIT distribution, subject to his approval.
+Independent development involves considerable time and expense. The aim
+is to keep individual use accessible while making corporate exploitation
+a matter for explicit licensing or reciprocity, without erasing contributors'
+credit. See the [THAG website](https://theacroguru.com/) and OKCompressor for
+the project context. [The OSI Rant — Free code, expensive freedom](https://theacroguru.substack.com/p/the-osi-rant-free-code-expensive) explains the licensing rationale.
 
-No blanket MIT license applies to the complete database
-or the AcroGraph engine.
+Existing MIT grants (if any) remain valid for earlier copies; the LNCL decision does not revoke them. Incoming contribution terms remain a separate proposal requiring affirmative acceptance. This draft does not change existing OKC licenses or
+relicense earlier contributions outside the authorized machine set.
 
-## Economic rationale
-
-AcroGraph represents a substantial investment of
-independent research, engineering and practitioner time.
-
-Our estimated development investment already exceeds
-EUR 30,000 in equivalent effort, without implying
-that this amount represents cash expenditure.
-
-Contributors are welcome to participate voluntarily.
-Individual users do not owe us contributions or labour.
-
-Freedom to use does not imply an obligation to finance
-unrestricted corporate exploitation.
-
-Further background:
-
-- https://github.com/OKCompressor/core
-- https://theacroguru.com/
-
-An essay on open-source economics, reciprocity and
-maintainer sovereignty will be linked when published.
+See [release notice](../LICENSE.md) and [full license](LICENSE.md). Project contact: `cristo@theacroguru.com`.
