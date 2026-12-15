@@ -1,0 +1,11 @@
+name: Contributor Studio batch
+description: Paste the generated contribution or attach a JSON file
+title: "[AcroGraph batch] "
+body:
+  - type: textarea
+    id: batch
+    attributes:
+      label: Contribution batch
+      description: Paste the complete generated Issue/email text or attach the exported JSON. Do not include private material unless you intend to publish it.
+    validations:
+      required: true

@@ -55,3 +55,7 @@ The incoming contribution agreement is a separate proposal, not an automatic gra
 ## Contact and first update workflow
 
 Send new machine transcriptions to Ivo, with THAG in CC via the [contact page](https://cristo-conklin.github.io/AcroGraph/?view=contact#acrograph-contact). The two new transcriptions are a proposed first end-to-end test: original notation, attribution, source, review, JSON/CSV/embedded representation reconciliation, PR and release. No commitment or grant is inferred for future submissions.
+
+## Contributor Studio beta
+
+[Open Contributor Studio](https://cristo-conklin.github.io/AcroGraph/AcroGraph_Contributor_Studio_v0.2.html) · [Batch workflow](docs/CONTRIBUTION_BATCH_WORKFLOW.md). Prepare a local batch, export JSON or paste the generated text into the dedicated GitHub batch issue or email. No account is needed for local edits; GitHub Issues are public. Maintainer intake produces a staging ledger only, not active routes.
