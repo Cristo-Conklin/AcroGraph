@@ -1,6 +1,6 @@
 # AcroGraph — Quick user guide
 
-This guide covers the v0.11.5 UX candidate. The project is experimental.
+This guide covers the v0.11.7 UX candidate. The project is experimental.
 [Roadmap](ROADMAP.md) · [Contributing](../CONTRIBUTING.md)
 
 ## 1. Explore
@@ -25,7 +25,7 @@ explicitly returns to its starting pose.
 Edit a local draft through the clickable pose/T chips or type/paste native
 notation. Add poses using the picker. Click a chip to edit or remove that
 occurrence; inspect a pose or undo the last change. Save with the existing
-machine controls. Use the same approach in Library → Sequences for linear
+machine controls. Use the same approach in Explore → Sequences for linear
 routes. Original formulas and source dialects should remain identifiable.
 A missing or `[?]` operator is not an explicit `[0]`.
 
@@ -85,7 +85,7 @@ pose-to-motion inference for arbitrary `[?]` operators are planned.
 Local edits and saved sequences are browser-local, not automatically
 published to GitHub. Export regularly.
 
-1. Open Library → Data & export.
+1. Open Explore → Data & export.
 2. Select Export JSON to save the complete current database. Copy JSON is
    useful for small excerpts; CSV exports are available for individual views.
 3. Before sending a full export, inspect it for personal information, private
@@ -115,3 +115,16 @@ JSON and Studio contain synchronized representations that must be reviewed.
 No physical-safety certification, validated automatic contact/translation
 planner or complete mobile/browser regression. Do not execute a movement
 based solely on a generated render. Review with experienced practitioners.
+
+## v0.11.7 additions
+
+Where next follows the player; search, destination family, paging and evidence-frequency sorting are available. Evidence counts are not probabilities. Autopilot walks registered playable edges only, at most 32 per draft. Academy provides notation and visual pose quizzes with eight choices. Neither represents physical validation. Test save/recall on the target browser.
+
+## Academy — study references
+
+- [Ivo: Group Theory in Acro](https://doi.org/10.5281/zenodo.23809925) — original notation and symmetry research.
+- [AcrobatIvo machines](https://acrobativo.com/acrobativo-machines/) — original machine and video references.
+- [THAG pose alphabet](https://theacroguru.com/poses/) and [AcroBible](https://theacroguru.com/bible/) — study vocabulary and methodology.
+- [THAG machines](https://theacroguru.com/machines/) — study machine references.
+
+Links require network access; the existing quizzes remain local. Guru Shorts and AYI comparisons remain planned pending verified references. No third-party documents are redistributed.

@@ -209,6 +209,15 @@ body.research-playing #nativePhaseControl{display:none!important}
  #phaseColumn{grid-column:1/-1}
  #pickerHint{display:none}
 }
+
+body.freefly-mode #freeFlyPanel{border:1px solid var(--mint);border-radius:10px;padding:12px;background:#102537;margin-top:8px}
+body.freefly-mode #ffChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.freefly-mode #ffChoices button{min-height:56px;font-size:1rem}
+body.freefly-mode:not(.ff-advanced) #ffChoices .note{display:block;max-height:2.6em;overflow:auto}
+body.freefly-mode #ffAutoControls{padding:5px 0}
+@media(max-width:600px){body.freefly-mode #ffChoices{grid-template-columns:1fr}}
+body.academy-preview footer,body.academy-preview header,body.academy-preview #viewportToolbar,body.academy-preview #renderTransport,body.academy-preview #miniPlayerMeta,body.academy-preview #simpleTransport,body.academy-preview #inspectorBar,body.academy-preview #studioInspector,body.academy-preview #stageLabel,body.academy-preview #stageGuides,body.academy-preview #freeFlyPanel,body.academy-preview #infoDivider{display:none!important}
+body.academy-preview main{display:block;padding:0;margin:0}body.academy-preview main>.panel{padding:0;border:0}body.academy-preview #stage{height:350px!important;min-height:0!important}body.academy-preview #viewWorkspace{display:block}
 </style><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 /* Compact transport keeps original controls available in Advanced. */
 #simpleTransport{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -225,7 +234,51 @@ body:not(.advanced-player):not(.freefly-mode) #compactPicker{margin:8px 0}
 body.freefly-mode #simpleTransport,body.freefly-mode #playerModes{display:none!important}
 body.freefly-mode #compactPicker{display:none!important}
 body.freefly-mode #ffFormula{overflow-wrap:anywhere;white-space:normal}
-</style></head>
+</style>
+<style>
+#miniPlayerMeta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:8px 0}
+#miniPlayerMeta input{width:100%;min-width:0}
+#miniModes{display:flex;gap:6px;grid-column:1/-1;flex-wrap:wrap}
+#miniModes button[aria-pressed=true],#ffAdvancedToggle[aria-expanded=true]{background:#25483f;color:var(--mint);border-color:var(--mint)}
+#freeFlyPanel{margin:12px 0;display:grid;gap:10px}
+#freeFlyPanel[hidden]{display:none}
+#ffGameControls,#ffGameNav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ffGameControls button,#ffChoices button{min-height:44px}
+#ffGameControls button{flex:1 1 auto}
+#ffChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#ffChoices button{text-align:left;white-space:normal}
+#ffChoices .note{font-size:.77rem;display:block;margin-top:3px}
+#ffPathChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ffPathChips button{font-size:.82rem;min-height:34px}
+#ffMatch[data-complete=true]{color:var(--mint);font-weight:bold;border:1px solid var(--mint);padding:8px;border-radius:6px}
+#ffGraph{max-height:230px}
+body.freefly-mode #miniPlayerMeta,body.freefly-mode #playerModes,body.freefly-mode #nativePlayGroup,body.freefly-mode #speedTransport,body.freefly-mode #inspectorBar{display:none!important}
+body.freefly-mode:not(.ff-advanced) #viewportToolbar,body.freefly-mode:not(.ff-advanced) #stageGuides{display:none!important}
+body.freefly-mode:not(.ff-advanced) #ffGraph{display:none}
+body.freefly-mode:not(.ff-advanced) #ffChoices .note{display:none}
+body.freefly-mode:not(.ff-advanced) #ffFamilyNote{display:none}
+#ffPathEdit[hidden]{display:none}
+#ffPathEdit select{max-width:100%;width:100%}
+@media(max-width:600px){#ffChoices{grid-template-columns:1fr}#miniPlayerMeta{grid-template-columns:1fr}#ffGameControls button{flex:1 1 28%}}
+</style>
+
+<style id="free-flight-player-restore">
+/* Player-first layout: do not replace playback with the game controls. */
+body.freefly-mode #simpleTransport{display:flex!important;flex:none;margin:4px 0}
+body.freefly-mode #miniPlayerMeta{display:grid!important;flex:none;margin:4px 0}
+body.freefly-mode #miniModes{display:none}
+body.freefly-mode #ffGameControls{position:static;display:flex;flex-wrap:wrap;gap:6px}
+body.freefly-mode #ffChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.freefly-mode #ffGameControls button,body.freefly-mode #ffChoices button{min-height:34px}
+@media(min-width:801px){
+ body.freefly-mode>main>section.panel{overflow:auto;display:flex;flex-direction:column}
+ body.freefly-mode #viewWorkspace{flex:1 0 58dvh;min-height:260px}
+ body.freefly-mode #freeFlyPanel{flex:none;min-height:0;margin:6px 0}
+ body.freefly-mode #renderTransport{flex:none;display:grid!important}
+}
+@media(max-width:600px){body.freefly-mode #ffChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
 <body><header><div><div class="eyebrow">AcroGraph · independent research branch</div><h1>Flyer Studio v0.16.3</h1><div class="muted">One rig · Rotation Lab · rendering prototype v0.16.3 · Author overlays · Mr Snowman Acro · Android · local front/back projection</div></div><small>OFFLINE · NO EXTERNAL DEPENDENCIES</small></header>
 <main><section class="panel"><div id="viewportToolbar"><div class="toolbar" id="modes"><button data-mode="skeleton">Skeleton</button><button data-mode="volume" class="active">Volumetric SVG</button><button data-mode="mesh">Rigid 3D</button><button data-mode="surface">Continuous mesh</button></div>
 <div id="viewModeBar" class="toolbar"><button id="watchMode" type="button" aria-pressed="true">Watch</button><button id="shellMode" type="button" aria-pressed="false">Shell</button><button id="splitMode" type="button" aria-pressed="false">Split</button></div></div><div id="viewWorkspace" data-view="watch"><div class="stage" id="stage"><canvas id="mesh" hidden></canvas><canvas id="softmesh" hidden></canvas><svg id="volume" xmlns="http://www.w3.org/2000/svg"></svg><img id="refImage" hidden alt="Local reference overlay"><canvas id="overlay"></canvas><div id="stageLabel" class="stageLabel"></div><div id="stageGuides" role="group" aria-label="Reference geometry"><label for="guideView">Guides</label><select id="guideView" aria-label="Reference geometry filter"><option value="off">Off</option><option value="shell">Sphere / pivots</option><option value="paths">Paths / axis</option><option value="both" selected>Both</option></select><button type="button" id="saveOrb" title="Export current full route or experiment as SVG">Orb SVG</button><button type="button" id="saveOrbData" title="Export full 3D orbital traces as JSON">JSON</button><span id="orbExportStatus" role="status" class="muted"></span><button type="button" id="guideFit" title="Fit body and candidate orbit in viewport">Fit</button><button type="button" id="guideSetup" title="Open candidate pivot settings" hidden>Pivot…</button></div><div id="stageZoom" role="group" aria-label="Viewport zoom"><button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="zoomReset" title="Reset zoom to 100%" aria-label="Reset zoom to 100%">100%</button><button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button></div></div><div id="viewDivider" role="separator" tabindex="0" aria-label="Resize Watch and Shell" aria-orientation="vertical" hidden></div><div id="shellStage" hidden aria-label="Synchronized shell view"><svg id="shellSVG" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="shellBody"></canvas><canvas id="shellOverlay"></canvas><span class="stageLabel">Shell · shared camera and phase</span></div></div>
@@ -249,34 +302,37 @@ body.freefly-mode #ffFormula{overflow-wrap:anywhere;white-space:normal}
 
 
 <div class="transport-column" id="playColumn"><div class="toolbar" id="researchPlayGroup"><button id="blPlay">▶ Play / resume experiment</button></div><div class="transport-inline"><label class="loop-option"><input checked="" id="allLoop" type="checkbox"/> Loop</label><select aria-label="Loop policy" id="loopPolicy" title="Exploratory: closed orientation, anchor conflicts warned. Strict: all anchors match. Replay: explicitly resets open previews."><option value="explore">Exploratory</option><option value="strict">Strict</option><option value="replay">Replay/reset</option></select></div></div><div class="transport-column" id="speedColumn"><label class="control" for="playbackSpeed"><span>Playback speed <output for="playbackSpeed" id="playbackSpeedOut">0.50×</output></span><input id="playbackSpeed" max="2" min="0.05" step="0.01" type="range" value="0.50"/></label><div class="transport-inline"><button id="halfSpeed" title="Half speed" type="button">0.5×</button><button id="normalSpeed" title="Original speed" type="button">1×</button></div></div><div class="transport-column" id="phaseColumn"><label class="control" id="nativePhaseControl"><span>Rotation phase <output id="testPhaseOut">0%</output></span><input id="testPhase" max="100" min="0" step="0.1" type="range" value="0"/></label><label class="control" id="researchPhaseControl"><span>Experiment phase <output id="blPct">0%</output></span><input id="blPhase" max="1000" min="0" type="range" value="0"/></label><div class="transport-inline"><button aria-label="Previous phase by 0.1 percent" id="phaseBack" title="Move back 0.1% of the current edge or fixture" type="button">−0.1%</button><button aria-label="Next phase by 0.1 percent" id="phaseForward" title="Move forward 0.1% of the current edge or fixture" type="button">+0.1%</button><button class="research-only" id="blStart">Start · 0%</button><button class="research-only" id="blMid">Midpoint · 50%</button><button class="research-only" id="blEnd">End · 100%</button></div></div></div><div class="toolbar" id="blAuthorWaypoints"></div><small aria-live="polite" class="note" id="loopStatus" style="min-height:1em">Loop · exploratory</small></div>
-<div class="simple-transport" id="simpleTransport" aria-label="Player"><button id="simplePrev" type="button" aria-label="Previous edge">◀</button><button id="simplePlay" type="button">▶ Play</button><button id="simpleNext" type="button" aria-label="Next edge">▶</button><button id="simpleLoop" type="button" aria-pressed="true">Loop</button><button id="simpleAdvanced" type="button" aria-expanded="false">[+] Advanced</button></div><div id="inspectorBar"><button id="inspectorToggle" type="button" aria-expanded="false" aria-controls="studioInspector">[+] Info / research</button><button id="inspectorDock" type="button" hidden aria-pressed="false">Dock right</button><small>Formula · graph · camera · diagnostics · appearance</small></div>
-</section><div id="infoDivider" role="separator" tabindex="0" aria-label="Resize research inspector" hidden></div>
-<aside class="panel controls" id="studioInspector" aria-label="Research and pose settings" hidden><h2>Research / pose settings</h2>
+<div id="miniPlayerMeta"><input type="range" min="0" max="1000" value="0" id="miniSeek" aria-label="Seek through preview"><output id="miniTime">0:00 / 0:00</output><div id="miniModes" role="group" aria-label="Rotation execution"><button id="miniSequential" type="button" aria-pressed="true">Sequential</button><button id="miniCompound" type="button" aria-pressed="false">Compound</button><small id="miniModeNote" class="note"></small></div></div><div class="simple-transport" id="simpleTransport" aria-label="Player"><button id="simplePrev" type="button" aria-label="Previous edge">◀</button><button id="simplePlay" type="button">▶ Play</button><button id="simpleNext" type="button" aria-label="Next edge">▶</button><button id="simpleLoop" type="button" aria-pressed="true">Loop</button><button id="simpleAdvanced" type="button" aria-expanded="false">[+] Advanced</button></div><div id="inspectorBar"><button id="inspectorToggle" type="button" aria-expanded="false" aria-controls="studioInspector">[+] Info / research</button><button id="inspectorDock" type="button" hidden aria-pressed="false">Dock right</button><small>Formula · graph · camera · diagnostics · appearance</small></div>
 <section id="freeFlyPanel" hidden class="divider">
-<h2>Free Fly <small class="note">· play the graph</small></h2>
-<p class="note">Exact DB edges and generated orientation hypotheses. Family discovery spans all indexed machines; no physical feasibility asserted.</p>
+<h2>Where next? <small class="note">· Free Fly</small></h2>
+<p id="ffCurrent" class="readout"></p>
+<div id="ffGameControls"><button id="ffUndo">Undo</button><button id="ffReset">Reset</button><button id="ffReplay">Replay</button><button id="ffSave">Save</button><button id="ffAdvancedToggle" aria-expanded="false">[+] Advanced</button></div>
+<p class="note">Symbolic orientation preview · contacts and physical feasibility unverified.</p>
+<div class="toolbar" id="ffAutoControls"><button type="button" id="ffAuto">▶ Autopilot</button><button type="button" id="ffStep">Step</button><small id="ffAutoStatus" aria-live="polite" class="note">Registered edges only · max 32 steps per draft</small></div>
+<label class="control">Sort destinations<select id="ffSort"><option value="evidence">Evidence frequency</option><option value="name">Destination name</option></select></label>
+<label class="control">Destination family<select id="ffDestination"><option value="">All destination families</option></select></label>
+<label class="control">Find outgoing paths<input id="ffFilter" type="search" placeholder="Family, pose, operator, machine…"></label>
+<div id="ffChoices" class="controls"></div>
+<div class="toolbar" id="ffGameNav"><button id="ffPrev">←</button><small id="ffPage" class="note"></small><button id="ffNext">→</button></div>
+<h3>Flight path</h3><div id="ffPathChips"></div>
+<div id="ffPathEdit" hidden class="divider"><label class="control">Replace selected transition<select id="ffReplacement"></select></label><div class="toolbar"><button id="ffReplace">Replace</button><button id="ffTruncate">Remove from here</button><button id="ffCloseEdit">Cancel</button></div><small class="note">Replacement must keep both endpoint identities. Removing a step removes its suffix to preserve connectivity.</small></div>
+<p id="ffFormula" class="readout"></p><p id="ffMatch" class="note" role="status"></p>
+<details id="ffSaveOptions"><summary>Saved paths and export</summary>
+<label class="control">Route name<input id="ffName" placeholder="Name this sequence"></label>
+<label class="control">Save as<select id="ffKind"><option value="sequence">Sequence</option><option value="machine_candidate">Machine candidate (closed path)</option></select></label>
+<div class="toolbar"><button id="ffCopyPath" type="button">Copy path</button><button id="ffExport">Export JSON</button></div>
+<label class="control">Recall saved draft<select id="ffSaved"></select></label><div class="toolbar"><button id="ffRecall">Recall</button><button id="ffDeleteDraft" type="button">Delete saved draft</button></div></details>
+<details id="ffSetup"><summary>Start pose / discovery</summary>
 <div class="toolbar"><label>Root / family <select id="ffRoot"></select></label><label>Discovery <select id="ffMode"><option value="family">Roots + inherited variants</option><option value="exact">Exact registered</option><option value="all">All orientation targets</option></select></label></div>
 <p id="ffFamilyNote" class="note"></p>
-<label class="control">Start / query pose<input id="ffStart" list="ffPoseList" placeholder="Root or concrete pose / dialect" autocomplete="off"><datalist id="ffPoseList"></datalist></label>
-<div class="toolbar"><button id="ffBegin">Start here</button><button id="ffUndo">Undo</button><button id="ffReset">Reset route</button></div>
-<p id="ffCurrent" class="readout"></p>
-<label class="control">Find outgoing paths<input id="ffFilter" type="search" placeholder="Family, pose, operator, machine…"></label>
-<label class="control">Destination family<select id="ffDestination"><option value="">All destination families</option></select></label>
+<label class="control">Start / query pose<input id="ffStart" list="ffPoseList" placeholder="Root or concrete pose / dialect" autocomplete="off"><datalist id="ffPoseList"></datalist></label><button id="ffBegin">Start here</button>
+
 <svg id="ffGraph" viewBox="0 0 260 160" style="width:100%;border:1px solid var(--line);border-radius:6px" aria-label="Current pose and outgoing graph"></svg>
-<div id="ffChoices" class="controls"></div>
-<div class="toolbar"><button id="ffPrev">← choices</button><small id="ffPage" class="note"></small><button id="ffNext">choices →</button></div>
-<details id="ffQueryLab" class="divider"><summary>Query Lab · optional syntax</summary>
-<label class="control">Graph query<input id="ffQueryInput" placeholder="from:MS L to:RIS R max:2" autocomplete="off"></label>
-<div class="toolbar"><button id="ffRunQuery" type="button">Run query</button><button id="ffClearQuery" type="button">Clear results</button></div>
-<p class="note">Fields: from, to, via, max, machine, author. Omit from to use current pose. Exact pose tags; optional quotes. max:1–5. Results do not change the draft until loaded.</p>
-<p id="ffQueryStatus" class="note" aria-live="polite"></p><div id="ffQueryResults"></div></details>
-<p class="note">Keys 1–4 select a visible outgoing edge; ←/→ page; Backspace undo; Space play/pause selected rotation. Keys ignored in inputs. Choose from the graph or buttons.</p>
-<p id="ffFormula" class="readout"></p><button id="ffCopyPath" type="button">Copy path</button><button id="ffDeleteDraft" type="button">Delete saved draft</button><p id="ffMatch" class="note"></p>
-<label class="control">Route name<input id="ffName" placeholder="Name this sequence"></label>
-<div class="toolbar"><button id="ffSave">Save draft</button><button id="ffExport">Export JSON</button></div>
-<label class="control">Recall saved draft<select id="ffSaved"></select></label><div class="toolbar"><button id="ffRecall">Recall</button><button id="ffLeave">Return to machine</button></div>
-<p id="ffStatus" class="note" aria-live="polite"></p>
-</section><p id="researchHint" class="note">Research only · 0% MT L → 50% RIS R → 100% MT L. Pivot and contacts unverified.</p><p class="note" id="blWaypointInfo" aria-live="polite"></p><p class="note" id="compoundAvailable"></p><details id="blAuthorPanel" class="divider" hidden><summary>Editable route hypothesis · poses + rotations</summary>
+<details id="ffQueryLab" class="divider"><summary>Query Lab · optional syntax</summary><label class="control">Graph query<input id="ffQueryInput" placeholder="from:MS L to:RIS R max:2" autocomplete="off"></label><div class="toolbar"><button id="ffRunQuery" type="button">Run query</button><button id="ffClearQuery" type="button">Clear results</button></div><p class="note">Fields: from, to, via, max, machine, author. max:1–5. Results remain drafts.</p><p id="ffQueryStatus" class="note" aria-live="polite"></p><div id="ffQueryResults"></div></details>
+<p class="note">Keys 1–4 select a visible edge; ←/→ page; Backspace undo.</p><button id="ffLeave">Return to machine</button></details>
+<p id="ffStatus" class="note" aria-live="polite"></p></section></section><div id="infoDivider" role="separator" tabindex="0" aria-label="Resize research inspector" hidden></div>
+<aside class="panel controls" id="studioInspector" aria-label="Research and pose settings" hidden><h2>Research / pose settings</h2>
+<p id="researchHint" class="note">Research only · 0% MT L → 50% RIS R → 100% MT L. Pivot and contacts unverified.</p><p class="note" id="blWaypointInfo" aria-live="polite"></p><p class="note" id="compoundAvailable"></p><details id="blAuthorPanel" class="divider" hidden><summary>Editable route hypothesis · poses + rotations</summary>
 <p class="note">Independent from the working formula and derived candidate. Bracketed rotations may be ordered or compound. Named waypoints do not force orientation snaps. Unknown transformations block preview. Research tags: sB L/R (unsided sB is an unresolved family, not a default side), gB (base crossed legs), ibB L/R (transverse body; case-sensitive, separate from Ivo IBB).</p>
 <div class="toolbar"><label>Load draft <select id="blAuthorPreset"><option value="original">Selected working route</option><option value="derived">Endpoint-derived route</option><option value="mergedBarrel">Barrel Roll · Guru + Ivo Y motion</option><option value="guruZ">Barrel Roll · pure Z reference</option><option value="midSplit">Barrel Roll · Ivo labels + gB midpoint</option><option value="guruIbb">Guru · transverse ibB (unqualified only)</option></select></label><button id="blAuthorLoad">Load preset</button></div>
 <label class="control">Candidate formula<textarea id="blAuthorInput" rows="3" spellcheck="false" style="width:100%;background:#0b1421;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:13px monospace"></textarea></label>
@@ -2080,7 +2136,9 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
     const hay=cycle?r.ids.concat(r.ids):r.ids;
     segment=r.ids.some((_,i)=>same(hay.slice(i,i+steps.length),steps));
    }
-   if(exact||rotated||segment)hits.push({name:r.name,id:r.id,kind:exact?'exact':rotated?'cyclic shift':'contiguous segment'});
+   const tail=steps.slice(-r.ids.length);
+    const suffix=steps.length>r.ids.length&&(same(r.ids,tail)||(cycle&&r.ids.some((_,i)=>same(r.ids.slice(i).concat(r.ids.slice(0,i)),tail))));
+    if(exact||rotated||segment||suffix)hits.push({name:r.name,id:r.id,kind:exact?'exact':rotated?'cyclic shift':suffix?'completed suffix':'contiguous segment'});
   }
   return hits;
  }
@@ -2112,23 +2170,49 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
   add(svg,'text',{x:46,y:center-3,'text-anchor':'middle',fill:'#9fe6d2','font-size':9},'CURRENT');
   add(svg,'text',{x:46,y:center+10,'text-anchor':'middle',fill:'#fff','font-size':11},display(nodes.get(currentId())).slice(0,15));
  }
- function update(){
-  const n=nodes.get(currentId()),mode=$('ffMode').value;
+ let editIndex=-1;
+  function editPath(i){
+   editIndex=i; const e=edgeById(steps[i]);if(!e)return;
+   $('ffReplacement').replaceChildren();
+   const alternatives=discover(e.from,'all','').filter(x=>x.known&&x.to===e.to&&(!x.generated||x.id===e.id));
+   if(!alternatives.some(x=>x.id===e.id))alternatives.unshift(e);
+   for(const x of alternatives)$('ffReplacement').add(new Option(x.operator+(x.generated?' · orientation candidate':' · registered'),x.id));
+   $('ffReplacement').value=e.id;$('ffPathEdit').hidden=false;
+  }
+  function drawPath(){
+   const root=$('ffPathChips');root.replaceChildren();if(!startId)return;
+   const start=document.createElement('span');start.textContent=display(nodes.get(startId));root.append(start);
+   steps.forEach((id,i)=>{const e=edgeById(id);if(!e)return;const b=document.createElement('button');b.type='button';b.textContent=e.operator+' → '+display(nodes.get(e.to));b.title='Edit transition '+(i+1);b.onclick=()=>editPath(i);root.append(b)});
+  }
+  $('ffCloseEdit').onclick=()=>{$('ffPathEdit').hidden=true;editIndex=-1};
+  $('ffReplace').onclick=()=>{
+   const old=edgeById(steps[editIndex]),e=getEdge($('ffReplacement').value);
+   if(!old||!e?.known||old.from!==e.from||old.to!==e.to)return;
+   // Do not change accumulated orientation in a draft with generated downstream edges.
+   if(e.id!==old.id&&steps.slice(editIndex+1).some(id=>edgeById(id)?.generated)){ $('ffStatus').textContent='Undo downstream orientation candidates before replacing this edge.';return; }
+   steps[editIndex]=e.id;preview();update();$('ffStatus').textContent='Replaced transition; original registry unchanged. Recheck orientation and contacts.';
+  };
+  $('ffTruncate').onclick=()=>{if(editIndex<0)return;if(!confirm('Remove this transition and all later steps?'))return;steps=steps.slice(0,editIndex);preview();update();};
+  function update(){
+   $('ffPathEdit').hidden=true;editIndex=-1;drawPath();
+   const n=nodes.get(currentId()),mode=$('ffMode').value;
   const choices=discover(currentId(),mode,$('ffFilter').value),dest=$('ffDestination'),old=dest.value;
   dest.replaceChildren(new Option('All destination families',''));
   for(const k of [...new Set(choices.map(e=>nodes.get(e.to).family))].sort())dest.add(new Option(k+' · '+choices.filter(e=>nodes.get(e.to).family===k).length,k));
   dest.value=[...dest.options].some(o=>o.value===old)?old:'';
-  const all=dest.value?choices.filter(e=>nodes.get(e.to).family===dest.value):choices;
+  const all=(dest.value?choices.filter(e=>nodes.get(e.to).family===dest.value):choices).slice();
+  const evidence=e=>new Set(e.refs.map(r=>r.name+"|"+r.step)).size;
+  all.sort((a,b)=>Number(!!a.generated)-Number(!!b.generated)||Number(b.known)-Number(a.known)||($("ffSort").value==="evidence"?evidence(b)-evidence(a):0)||display(nodes.get(a.to)).localeCompare(display(nodes.get(b.to)))||a.operator.localeCompare(b.operator));
   $('ffFamilyNote').textContent=n?`${n.family} family · ${choices.filter(e=>!e.generated).length} registered / ${choices.filter(e=>e.generated).length} orientation candidates${prefixAligned()?'':' · cumulative anchor mismatch: generated playback blocked'}. Contacts, position and articulation unverified.`:'';
   page=Math.max(0,Math.min(page,Math.ceil(all.length/4)-1));
   visible=all.slice(page*4,page*4+4);
   $('ffCurrent').textContent=n?`${n.tag} · ${n.family} · ${n.dialect} · ${steps.length} selected edge(s) · symbolic waypoint`: 'Select a start pose.';
   $('ffFormula').textContent=formula();
   const matches=recognize(), exact=matches.filter(x=>x.kind!=='contiguous segment');
-  $('ffMatch').textContent=steps.length?(exact.length?'Recognized route: '+exact.map(x=>x.name+' ('+x.kind+')').join(' · '):matches.length?'Matching DB segment: '+matches.map(x=>x.name).join(' · '):'No exact contiguous DB match. New draft route.'): 'Recognition uses exact edge words and pose identities, not visual resemblance.';
+  $('ffMatch').dataset.complete=String(exact.length>0);$('ffMatch').textContent=steps.length?(exact.length?'You just flew: '+exact.map(x=>x.name+' ('+x.kind+')').join(' · '):matches.length?'Matching DB segment: '+matches.map(x=>x.name).join(' · '):'No exact contiguous DB match. New draft route.'): 'Recognition uses exact edge words and pose identities, not visual resemblance.';
   $('ffPage').textContent=all.length?`${page*4+1}–${Math.min(all.length,page*4+4)} / ${all.length}`:'No outgoing matches';
   $('ffPrev').disabled=page===0;$('ffNext').disabled=(page+1)*4>=all.length;
-  $('ffUndo').disabled=!steps.length;$('ffReset').disabled=!startId;
+  $('ffUndo').disabled=!steps.length;$('ffReset').disabled=!startId;$('ffReplay').disabled=!steps.length;
   $('ffSave').disabled=!steps.length;$('ffExport').disabled=!steps.length;
   const root=$('ffChoices');root.replaceChildren();
   visible.forEach((e,i)=>{
@@ -2136,7 +2220,7 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
    b.textContent=`${i+1} · ${e.generated?'◇ Candidate · ':''}${e.operator} → ${display(nodes.get(e.to))}`;
    const note=document.createElement('small');note.className='note';note.textContent=e.generated?`${nodes.get(e.to).family} · ${e.kind==='family'?'Family-derived':'Root / unrestricted orientation'} · ${e.refs.length?'Related evidence: '+[...new Set(e.refs.map(x=>x.name+' ('+x.from+' → '+x.to+')'))].slice(0,4).join(' · '):'No direct machine edge'} · contacts/support unknown`:(e.known?'':'Unknown T · cannot preview. ')+e.refs.map(x=>x.name+' #'+x.step).join(' · ')+(nodes.get(e.to).anchor?'':' · target orientation unresolved');
    note.title=e.refs.map(x=>x.source).join(' · ');
-   b.onclick=()=>take(e.id);root.append(b,note);
+   b.onclick=()=>take(e.id);b.append(note);root.append(b);
   });
   drawGraph();
  }
@@ -2168,9 +2252,26 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
   steps.push(id);page=0;$('ffFilter').value='';$('ffDestination').value='';preview(true);update();
   $('ffStatus').textContent=e.generated?'Generated orientation candidate selected. No support transfer, translation or physical trajectory asserted.':'Selected DB edge; cumulative rotation preview. Named pose is not physically verified.';
  }
+ let autoTimer=null,autoLoop=null;
+ function autoStop(reason='Paused') {if(autoTimer!==null){clearInterval(autoTimer);stopRoute();}autoTimer=null;if(autoLoop!==null){$('allLoop').checked=autoLoop;autoLoop=null;}$('ffAuto').textContent='▶ Autopilot';$('ffAutoStatus').textContent=reason;}
+ function autoStep(){
+  if(!active||!startId){autoStop('Choose a start pose.');return false}
+  if(steps.length>=32){autoStop('32 steps reached — save/export draft, then start a new one.');return false}
+  const opts=discover(currentId(),'exact').filter(e=>!e.generated&&canTake(e));
+  if(!opts.length){autoStop('Dead end — choose a new root or undo.');return false}
+  const visits=id=>steps.filter(x=>x===id).length;
+  opts.sort((a,b)=>visits(a.id)-visits(b.id)||b.refs.length-a.refs.length||a.id.localeCompare(b.id));
+  take(opts[0].id);$('ffAutoStatus').textContent='Registered graph walk · '+steps.length+'/32';return true;
+ }
+ $('ffAuto').onclick=()=>{if(autoTimer!==null){autoStop();return}autoLoop=$('allLoop').checked;$('allLoop').checked=false;if(!autoStep())return;$('ffAuto').textContent='Ⅱ Pause Autopilot';autoTimer=setInterval(()=>{if(routeRAF||document.body.classList.contains('research-playing'))return;autoStep()},500)};
+ $('ffStep').onclick=()=>{autoStop();autoStep()};
+ for(const id of ['ffUndo','ffReset','ffBegin','ffRecall','ffReplace','ffTruncate','ffRoot','ffSave','ffExport','simplePlay','miniSeek','miniCompound','miniSequential'])$(id).addEventListener('click',()=>autoStop('Manual control'),true);
+ $('ffChoices').addEventListener('click',()=>autoStop('Manual selection'),true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)autoStop('Paused — hidden tab')});
  function leave(restore=true){
+  autoStop();
   if(!active)return;
-  active=false;document.body.classList.remove('freefly-mode');stopRoute();for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=false;$('freeFlyPanel').hidden=true;$('freeFlyToggle').setAttribute('aria-pressed','false');$('freeFlyToggle').classList.remove('active');
+  active=false;document.body.classList.remove('freefly-mode','ff-advanced');setStudioInspector(false);stopRoute();for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=false;$('freeFlyPanel').hidden=true;$('freeFlyToggle').setAttribute('aria-pressed','false');$('freeFlyToggle').classList.remove('active');
   if(restore&&previous){
    if(!$('researchTransport').hidden)$('blExit').click();
    $('studioDialect').value=previous.dialect;$('rotationConvention').value=previous.frame;$('blFrame').value=previous.frame;$('nativeInput').value=previous.raw;refreshEdges(previous.raw);
@@ -2186,35 +2287,39 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
   const anchorNow=S.pose;
   previous={raw:$('nativeInput').value,dialect:$('studioDialect').value,frame:routeConvention(),edge:+$('testEdge').value,provenance:$('testCandidate').textContent};
   if(!$('researchTransport').hidden)$('blExit').click();
-  active=true;document.body.classList.add('freefly-mode');for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=true;setStudioInspector(true,'right');$('freeFlyPanel').hidden=false;$('freeFlyToggle').classList.add('active');$('freeFlyToggle').setAttribute('aria-pressed','true');
+  active=true;document.body.classList.add('freefly-mode');for(const id of ['nativeInput','studioDialect','formulaAlternative','previewNotation','applyNotation'])$(id).disabled=true;setStudioInspector(false,'right');$('freeFlyPanel').hidden=false;document.body.classList.remove('ff-advanced');$('ffAdvancedToggle').setAttribute('aria-expanded','false');$('ffAdvancedToggle').textContent='[+] Advanced';$('freeFlyToggle').classList.add('active');$('freeFlyToggle').setAttribute('aria-pressed','true');
   const id=edge?nodeKey(studioDialect,atEnd?edge.to:edge.from,atEnd?edge.toAnchor:edge.fromAnchor,routeConvention()):null;
   const manualCandidates=manual?startOptions.filter(n=>n.anchor===anchorNow):[];
   const chosen=manualCandidates.length===1?manualCandidates[0]:nodes.get(id)?.anchor?nodes.get(id):null;
   if(chosen){begin(chosen.id);$('ffStatus').textContent='Started from a declared pose reference (not an inferred intermediate pose). Original formula restored on exit.';}
   else {startId=null;steps=[];page=0;$('ffStart').value='';$('ffFilter').value='';update();$('ffStatus').textContent='Choose a known source pose; the current state has no unique outgoing pose identity.';}
-  refreshSaved();$('freeFlyPanel').scrollIntoView({block:'nearest'});
+  refreshSaved();$('ffSetup').open=!startId;
  }
  $('freeFlyToggle').onclick=open;$('ffLeave').onclick=()=>leave();
  $('ffBegin').onclick=()=>{try{begin(getStart($('ffStart').value).id);$('ffStatus').textContent='New draft started.'}catch(e){$('ffStatus').textContent=e.message}};
  $('ffStart').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ffBegin').click()}});
  $('ffFilter').oninput=()=>{page=0;update()};
+ $('ffSort').onchange=()=>{page=0;update()};
  $('ffMode').onchange=()=>{page=0;$('ffDestination').value='';update()};
  $('ffDestination').onchange=()=>{page=0;update()};
  $('ffRoot').onchange=()=>{if(!$('ffRoot').value)return;try{begin($('ffRoot').value);$('ffStatus').textContent='Root selected; family discovery uses all indexed machine evidence.';}catch(e){$('ffStatus').textContent=e.message;}};
 
  $('ffPrev').onclick=()=>{page--;update()};$('ffNext').onclick=()=>{page++;update()};
- $('ffUndo').onclick=()=>{if(steps.length){steps.pop();page=0;preview();update()}};
+ $('ffAdvancedToggle').onclick=()=>{const on=document.body.classList.toggle('ff-advanced');$('ffAdvancedToggle').setAttribute('aria-expanded',String(on));$('ffAdvancedToggle').textContent=on?'[−] Advanced':'[+] Advanced';$('simpleAdvanced').textContent=$('ffAdvancedToggle').textContent;$('simpleAdvanced').setAttribute('aria-expanded',String(on));$('ffSetup').open=on;setStudioInspector(on,'right')};
+  $('ffReplay').onclick=()=>{if(steps.length){preview();$('testPlayAll').click()}};
+  $('ffUndo').onclick=()=>{if(steps.length){steps.pop();page=0;preview();update()}};
  $('ffReset').onclick=()=>{if(startId)begin(startId)};
  $('ffSave').onclick=()=>{
-  const name=$('ffName').value.trim();if(!name||['__proto__','constructor','prototype'].includes(name)){ $('ffStatus').textContent='Enter a valid route name.';return}
+  $('ffSaveOptions').open=true;const name=$('ffName').value.trim();if(!name||['__proto__','constructor','prototype'].includes(name)){ $('ffStatus').textContent='Enter a valid route name.';return}
   if(Object.hasOwn(saved,name)&&!confirm('Replace saved draft '+name+'?'))return;
-  saved[name]={...state(),name,formula:formula(),frame:routeConvention(),updatedAt:new Date().toISOString()};$('ffStatus').textContent=persist();refreshSaved();$('ffSaved').value=name;
+  const kind=$('ffKind').value;if(kind==='machine_candidate'&&startId!==currentId()){$('ffStatus').textContent='Machine candidate requires a closed pose identity. Save as a sequence instead.';return;}
+   saved[name]={...state(),name,kind,formula:formula(),frame:routeConvention(),updatedAt:new Date().toISOString()};$('ffStatus').textContent=persist();refreshSaved();$('ffSaved').value=name;
  };
  $('ffRecall').onclick=()=>{
   try{
    const d=saved[$('ffSaved').value];if(!d||!nodes.get(d.startId)?.anchor||!Array.isArray(d.edgeIds)||d.edgeIds.length>32)throw Error('Invalid draft.');
    let here=d.startId;for(const id of d.edgeIds){const e=getEdge(id);if(!e?.known||e.from!==here)throw Error('Draft no longer resolves to this DB.');here=e.to}
-   startId=d.startId;steps=d.edgeIds.slice();page=0;$('ffStart').value=label(nodes.get(startId));$('ffName').value=d.name||$('ffSaved').value;$('ffFilter').value='';
+   startId=d.startId;steps=d.edgeIds.slice();page=0;$('ffStart').value=label(nodes.get(startId));$('ffName').value=d.name||$('ffSaved').value;$('ffKind').value=d.kind||'sequence';$('ffFilter').value='';
    if(['world','local'].includes(d.frame))$('rotationConvention').value=d.frame;
    preview();update();$('ffStatus').textContent='Draft recalled; registry unchanged.';
   }catch(e){$('ffStatus').textContent=e.message}
@@ -2222,12 +2327,12 @@ window.acroBallerinaTest={cases,frame,angle,show,trace,parseWord,parseWords,posi
  $('ffCopyPath').onclick=async()=>{try{await navigator.clipboard.writeText(formula());$('ffStatus').textContent='Path copied.'}catch(e){$('ffStatus').textContent='Select and copy the path above.'}};
  $('ffDeleteDraft').onclick=()=>{const name=$('ffSaved').value;if(name&&Object.hasOwn(saved,name)&&confirm('Delete saved draft '+name+'?')){delete saved[name];refreshSaved();$('ffStatus').textContent=persist()}};
  $('ffExport').onclick=()=>{
-  const data={schema:'acrograph.freefly.draft.v1',...state(),name:$('ffName').value.trim()||'Untitled',formula:formula(),frame:routeConvention(),status:'research_only',edges:steps.map(id=>edgeById(id)),matches:recognize(),generated:steps.some(id=>edgeById(id)?.generated),physicalFeasibility:'unverified'};
+  const data={schema:'acrograph.freefly.draft.v1',...state(),name:$('ffName').value.trim()||'Untitled',formula:formula(),frame:routeConvention(),kind:startId===currentId()&&$('ffKind').value==='machine_candidate'?'machine_candidate':'sequence',status:'research_only',edges:steps.map(id=>edgeById(id)),matches:recognize(),generated:steps.some(id=>edgeById(id)?.generated),physicalFeasibility:'unverified'};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='acrograph_free_fly.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  document.addEventListener('keydown',e=>{
   if(!active||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,button,[contenteditable=true],g[role=button]'))return;
-  if(/^[1-4]$/.test(e.key)){e.preventDefault();const choice=visible[+e.key-1];if(choice)take(choice.id)}
+  if(/^[1-4]$/.test(e.key)){autoStop('Manual selection');e.preventDefault();const choice=visible[+e.key-1];if(choice)take(choice.id)}
   else if(e.key==='ArrowRight'){e.preventDefault();$('ffNext').click()}
   else if(e.key==='ArrowLeft'){e.preventDefault();$('ffPrev').click()}
   else if(e.key==='Backspace'){e.preventDefault();$('ffUndo').click()}
@@ -2385,14 +2490,26 @@ if(location.hash==='#free-fly')window.acroFreeFly.open();
 </script><script>
 (function(){
  const g=id=>document.getElementById(id);
- function sync(){g('simplePlay').textContent=allRunning?'■ Stop':'▶ Play';g('simplePlay').disabled=g('testPlayAll').disabled;g('simpleLoop').setAttribute('aria-pressed',String(g('allLoop').checked));g('simpleLoop').textContent=g('allLoop').checked?'Loop on':'Loop off';}
- function edge(delta){stopRoute();const select=g('testEdge'),next=Math.max(0,Math.min(select.options.length-1,select.selectedIndex+delta));if(select.options.length){select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}}
+ const research=()=>document.body.classList.contains('research-playing');
+ function timing(){const r=research(), n=currentEdges.length, idx=Math.max(0,+g('testEdge').value||0),phase=(+g('testPhase').value||0)/100,rate=playbackRate||.5;
+ const total=(r?6000:n*1600)/rate/1000;return {total,t:r?(+g('blPhase').value||0)/1000: n?(idx+phase)/n:0};}
+ const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+ function sync(){const r=research(),playing=r?g('blPlay').textContent.includes('Pause'):allRunning;g('simplePlay').textContent=playing?(r?'Ⅱ Pause':'■ Stop'):'▶ Play';g('simplePlay').disabled=r?false:g('testPlayAll').disabled;g('simpleLoop').setAttribute('aria-pressed',String(g('allLoop').checked));g('simpleLoop').textContent=g('allLoop').checked?'Loop on':'Loop off';const t=timing();g('miniSeek').value=Math.round(t.t*1000);g('miniSeek').disabled=!t.total;g('miniTime').textContent=fmt(t.t*t.total)+' / '+fmt(t.total);const cmp=r&&['routeCompound','authoredCompound','fullCompound','customCompound','compound'].includes(g('blCase').value);g('miniSequential').setAttribute('aria-pressed',String(!cmp));g('miniCompound').setAttribute('aria-pressed',String(cmp));g('miniCompound').disabled=g('blCompoundMode').hidden;g('miniModeNote').textContent=g('miniCompound').disabled?'Compound comparison unavailable for this route.': 'Compound is a derived comparison; contacts unverified.';}
+ function seek(t){if(research()){g('blPhase').value=Math.round(t*1000);g('blPhase').dispatchEvent(new Event('input'));}else{stopRoute();const n=currentEdges.length;if(!n)return;const x=t*n,i=Math.min(n-1,Math.floor(x));g('testEdge').selectedIndex=i;g('testEdge').dispatchEvent(new Event('change',{bubbles:true}));if(!g('testPhase').disabled)routePhase(x-i);}sync();}
+ function edge(delta){if(research()){seek(Math.max(0,Math.min(1,timing().t+delta/Math.max(1,currentEdges.length))));return;}stopRoute();const select=g('testEdge'),next=Math.max(0,Math.min(select.options.length-1,select.selectedIndex+delta));if(select.options.length){select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}sync();}
+ g('miniSeek').oninput=()=>seek(+g('miniSeek').value/1000);
+ g('miniSequential').onclick=()=>{if(research()){g('blExit').click();if(!g('testPlayAll').disabled)g('testPlayAll').click()}sync()};
+ g('miniCompound').onclick=()=>{if(!g('blCompoundMode').hidden){g('blCompoundMode').click();if(!g('blPlay').textContent.includes('Pause'))g('blPlay').click()}sync()};
  g('simplePrev').onclick=()=>edge(-1);g('simpleNext').onclick=()=>edge(1);
- g('simplePlay').onclick=()=>{g('testPlayAll').click();sync()};
+ g('simplePlay').onclick=()=>{g(research()?'blPlay':'testPlayAll').click();sync()};
  g('simpleLoop').onclick=()=>{g('allLoop').checked=!g('allLoop').checked;g('allLoop').dispatchEvent(new Event('change',{bubbles:true}));sync()};
- g('simpleAdvanced').onclick=()=>{const on=document.body.classList.toggle('advanced-player');g('simpleAdvanced').textContent=on?'[−] Advanced':'[+] Advanced';g('simpleAdvanced').setAttribute('aria-expanded',String(on))};
- new MutationObserver(sync).observe(g('testPlayAll'),{childList:true,attributes:true,subtree:true});sync();
+ g('simpleAdvanced').onclick=()=>{if(window.acroFreeFly?.active){g('ffAdvancedToggle').click();return}const on=document.body.classList.toggle('advanced-player');g('simpleAdvanced').textContent=on?'[−] Advanced':'[+] Advanced';g('simpleAdvanced').setAttribute('aria-expanded',String(on));if(on)setStudioInspector(true,'right');else setStudioInspector(false)};
+ const obs=new MutationObserver(sync);for(const id of ['testPlayAll','blPlay','testPhaseOut','blPct','blCompoundMode','playbackSpeedOut'])obs.observe(g(id),{childList:true,attributes:true,subtree:true});document.addEventListener('change',()=>queueMicrotask(sync));
+ g('testRoute').addEventListener('change',()=>queueMicrotask(()=>{if(window.name!=='acroOrbWorker'&&!window.acroFreeFly?.active&&!research()&&!allRunning&&!g('testPlayAll').disabled)g('testPlayAll').click()}));
+ sync();
  // Avoid auto playback in hidden Orb workers, Free Fly, and background standalone loads.
  if(window.name!=='acroOrbWorker'&&location.hash!=='#free-fly'&&window.parent===window&& !g('testPlayAll').disabled){/* manual standalone start */}
 })();
+</script><script>
+window.acroAcademy={show(key){if(!Object.hasOwn(anchors,key))return false;window.acroFreeFly?.leave();if(!$('researchTransport').hidden)$('blExit').click();exitRoute();setAnchor(key);S.mode='volume';S.zoom=1.5;document.body.classList.add('academy-preview');$('guideView').value='off';setViewMode('watch');setStudioInspector(false);render();return true;}};
 </script></body></html>

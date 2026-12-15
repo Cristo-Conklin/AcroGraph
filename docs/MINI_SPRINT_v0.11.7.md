@@ -1,0 +1,9 @@
+# Mini-sprint review v0.11.7 — 2026-12-15
+
+Base: v0.11.6_player_restore. No GitHub operation performed. Existing dataset and CSVs byte-identical. New UI only; original player/rotation engine preserved. Where next after player; 4 cards in 2 columns (1 mobile), search, family and sort; documented edges precede generated orientation candidates. Frequency is source occurrence count, not probability. Academy: Ivo notation and 10 illustrative pose anchors using existing renderer, eight unique choices, session score. Autopilot: registered playable edges only, least visited first, maximum 32 steps, pause/step, explicit stop at dead end. Full draft save/export uses existing controls. No endless walk, range export, or AcrobaTV yet.
+
+## Validation
+Node --check inline executable JS, embedded Studio sync, Chromium injected HTML: main Academy 8 choices, response/score, visual render without stage label, Free Fly navigation, 4 choices, player and seek visible, Step 1/32, Autopilot progressed to 3/32, pause, no page errors. Browser policy blocked file:// and earlier HTTP navigation; test used set_content with local scripts inlined and srcdoc. Storage not available in that test; persist/recall, normal file/HTTP, Firefox/mobile, complete machine/compound regression remain pending.
+
+## Release gates
+Retain current repo LICENSE.md and docs/LICENSE.md (complete canonical text; not supplied in base ZIP), inspect licenses and third-party rights before public distribution. LNCL v1.2 chosen for Ivo's supplied machine set; no implied grant for future submissions. Existing author credit unchanged. Public contact now project maintainer only; graph@ alias pending verification before adding it. A-051 URL pending. No remote changes. See RELEASE_GATE_v0.11.6.md for rights review, not its superseded HUD layout.

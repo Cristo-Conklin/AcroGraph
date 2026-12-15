@@ -16,10 +16,14 @@ retain their respective rights and licensing conditions.
 Full license: [docs/LICENSE.md](docs/LICENSE.md)
 
 Upstream license:
-https://github.com/OKCompressor/core/blob//docs/LICENSE.md
+https://github.com/OKCompressor/core/blob/main/docs/LICENSE.md
 
 Licensing enquiries: The AcroGuru
 https://theacroguru.com/
 
 Individual independent use remains free.
 Commercial organizational use requires a separate agreement.
+
+Ivo’s submitted machine-notation set is included under LNCL v1.2 with his permission, preserving attribution. Other third-party rights remain unchanged.
+
+Project contact: cristo@theacroguru.com.

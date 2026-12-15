@@ -1,3 +1,10 @@
+# AcroGraph v0.11.6 — Free Flight release review
+
+- Verified v0.11.6 overlay against v0.11.5 base hashes.
+- Game-style viewport/HUD candidate, with 80% available panel height on desktop and a scrollable control deck.
+- Ivo’s LNCL scope consent recorded; full license and remaining rights review still pending.
+- Database/CSV files unchanged; see [Free Flight notes](FREE_FLIGHT_v0.11.6.md) and [release gate](RELEASE_GATE_v0.11.6.md).
+
 # AcroGraph — v0.11.5 UX candidate
 
 Local evaluation snapshot; not yet cleared for public distribution.
