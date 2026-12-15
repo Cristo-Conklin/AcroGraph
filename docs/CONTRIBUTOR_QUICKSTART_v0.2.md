@@ -6,16 +6,15 @@ Experimental beta v0.2 · No Git installation, login or coding required.
 
 ## Send one machine
 
-1. Check that the published database is loaded. If needed, click **Load published database.json**.
-2. Enter your name or alias. **Remember locally** is optional. Tick **I am the notator for new entries** only if applicable.
-3. Choose an operation: new machine, notation/execution variant, notation correction, or additional reference. Search for the existing machine by name or ID, or enter a new name.
-4. Paste your original notation, keeping case, signs and order. The interpretation (same path, different execution, or not yet established) can remain unresolved.
-5. Optionally add source/video URLs (one per line), notes and new credits. Existing attribution is retained; there is no need to re-enter it. A creator, notator, performer and media author need not be the same person. For credits specific to a video or other reference, identify the URL and role in Notes.
-6. Click **Add / update entry in batch**, then **Prepare batch export**.
+1. Enter your contributor name, machine name and sequence / notation. The published database loads automatically; **Database options** provides a manual fallback.
+2. Optionally add creator attribution. Existing names or unique aliases automatically select a variant; unknown names prepare a new machine. Ambiguous names require an exact choice.
+3. Click **Prepare submission**, then download the JSON or copy the generated Issue / email text.
+
+Use **+ Advanced options** for extra references, roles, notes, explicit operations and variant classification. Preserve the original notation, including case, signs and order. The interpretation can remain unresolved. Existing attribution is retained; only add new credit claims. Specify reference-specific credit in Notes. No canonical database writes occur.
 
 ## Send several machines together
 
-Add entries one at a time, or expand **Bulk paste (tab-separated)**. Each row is an existing machine name/ID, a TAB, original notation, and optionally a TAB plus one reference URL. Prefix a new machine name with `NEW:`. Use the same contributor profile throughout a batch; review individual entries and add any extra URLs or credit exceptions. You can export up to 200 proposals in one batch.
+Add entries one at a time, or expand **+ Advanced batch tools** and use bulk paste (tab-separated). Each row is an existing machine name/ID, a TAB, original notation, and optionally a TAB plus one reference URL. Prefix a new machine name with `NEW:`. Use the same contributor profile throughout a batch; review individual entries and add any extra URLs or credit exceptions. You can export up to 200 proposals in one batch.
 
 ## Choose how to send
 
@@ -59,6 +58,40 @@ python3 ops/contribution_merge.py \
 ```
 
 Include the same `--baseline` option if used during review. Replace the placeholders; the output directory must not already exist. The tool writes `staging_database.json`, `review.json` and `receipt.json`. It does not overwrite the current database.
+
+### Existing machine reported as new
+
+If intake reports `Existing machine name/alias; use existing target`, the name is already in the database. Do not create a duplicate or change the submitted JSON silently. Keep the original export. Ask the contributor to confirm the existing machine and whether the proposal is an alternative notation, a different execution or unresolved. In Contributor Studio, create a new entry using **+ Advanced options → Add notation / execution variant**, the existing machine ID, and the unchanged original notation. Preserve all references, notes and credits. Only add the notator role if confirmed. Export and review the corrected proposal again. A maintainer may prepare the corrected proposal for the contributor to confirm.
+
+### Prepare a pull request (evidence only)
+
+Once an entry is reviewed, the contributor has confirmed any maintainer edits, and public sharing/attribution/license terms are agreed, a maintainer with Git access can prepare a small PR. The proposal and review report are evidence; they do not activate any graph routes. Keep private submissions and staging databases outside the public repository.
+
+From a clean checkout of `main`:
+
+```bash
+git pull --ff-only origin main
+git switch -c dev/contribution-example
+mkdir -p contributions/example
+# Replace these paths with your reviewed, publishable files.
+cp /path/to/confirmed-proposal.json contributions/example/proposal.json
+cp /path/to/review.json contributions/example/review.json
+# Add a README with author/credit, source, permission terms,
+# original submission reference (or hash), and unresolved questions.
+# Update SHA256SUMS.txt using the actual new/changed files.
+sha256sum contributions/example/proposal.json \
+  contributions/example/review.json \
+  contributions/example/README.md >> SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
+python3 ops/sync_studio.py --check
+python3 -m unittest discover -s ops -p 'test_contribution_merge.py' -v
+git diff --check
+git add contributions/example SHA256SUMS.txt
+git commit -m "Record reviewed contribution evidence"
+git push -u origin dev/contribution-example
+```
+
+This example assumes all three files are new and the README has been created. Use a unique branch/directory, do not append duplicate manifest entries, and stop if a check fails. Open a PR into `main` with the original submission ID, the review digest, attribution and unresolved questions. The contributor or a maintainer can prepare a PR; merging needs repository permission and review. For a first pilot it is also fine to keep the evidence private until semantic review is complete.
 
 ### From review to publication
 

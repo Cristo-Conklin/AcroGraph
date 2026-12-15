@@ -1,0 +1,33 @@
+{
+  "schema": "acrograph.intake.review.v1",
+  "current_sha256": "e468045ad1ce0ade5754a32cc5993653f738972d59799d80ba25d22e82bbe710",
+  "baseline_sha256": "e468045ad1ce0ade5754a32cc5993653f738972d59799d80ba25d22e82bbe710",
+  "entries": [
+    {
+      "id": "20227fe7f2e1c7e3967af7a55f6a71cc25c75b9cb007c9786acb6bfad6cb949f",
+      "status": "REVIEWABLE",
+      "target": {
+        "id": "site_machine_attitude",
+        "name": "Attitude"
+      },
+      "operation": "add_variant",
+      "problems": [],
+      "warnings": [],
+      "proposed": {
+        "notation": "Bird [-Z/4 -Y/4] RIS R [-Y/4 Z/4] RIBB L (Z) [X/4] RF2H [X/4] Bird",
+        "variant_type": "unresolved",
+        "references": [],
+        "notes": ""
+      },
+      "credits": [
+        {
+          "name": "Ivo",
+          "roles": [
+            "contributor"
+          ]
+        }
+      ]
+    }
+  ],
+  "review_sha256": "931f5cee2ae38e08f080cfaece2f08a52b140ddaa1b523674ecc649ed437659c"
+}

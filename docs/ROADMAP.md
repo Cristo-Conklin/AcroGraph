@@ -140,3 +140,7 @@ or a complete cross-browser validation.
 - [ ] Copy/share controls for reviewed records; never serialize private local drafts into URLs by default.
 - [ ] Generate static share landing pages with canonical URLs, titles, descriptions and credited Orb PNG previews for Facebook/LinkedIn; retain SVG export and the project favicon.
 - [ ] Link reviewed records from THAG; test navigation, refresh, back/forward and mobile.
+
+## Collaboration and notation research
+
+See [next development sprints](NOTATION_COLLAB_ROADMAP.md).
