@@ -1,5 +1,7 @@
 # Contributing to AcroGraph
 
+**Start here:** [Contributor & Maintainer Quickstart](docs/CONTRIBUTOR_QUICKSTART_v0.2.md)
+
 Two channels: GitHub Issues / pull requests, or the email composer in the
 application's public Resources panel (Ivo for notation, with THAG in CC, `[AcroGraph]` subject).
 No requirement to use GitHub or learn full transition notation.
